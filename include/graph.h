@@ -21,4 +21,7 @@ int graph_is_valid(graph_t g);
 //Affiche le graph g
 void graph_print(graph_t g);
 
+//Chercher le graph g.txt en graph_t
+graph_t graph_conversion(File* g);
+
 #endif
