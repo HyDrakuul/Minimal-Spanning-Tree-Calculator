@@ -20,8 +20,14 @@ Pour fusionner les composantes connexes a et d, il faut faire repr[d]=repr[a].
 n représente ici la taille du graphe
 
 ## Algorithme Prim
-- `Atteint` : Tableau de **taille n**
-- `Coût` : Tableau de **taille n**
-- `Atraiter` : Tas ordonné contenant les sommets à traiter, avec le **parent** étant le sommet de **plus petit coût**.
+- `atteint` : Tableau de **taille n**
+- `cout` : Tableau de **taille n** 
+- `atraiter` : Tas ordonné contenant les sommets à traiter, avec le **parent** étant le sommet de **plus petit coût**.
+- `previous_edge` : Tableau de **taille n***
+- `acm` : structure `graph_t`
 
 ## Algorithme Kruskal
+- `temp_heap` : Tas ordonné contenant les arcs, triés selon leur valuation. Sert uniquement à faire un tri rapide au début de l'algorithme
+- `sorted_edges` : liste des arcs triés, **de taille n**
+- `acm` : structure `graph_t`
+- `repr` : structure `ufind_t`
