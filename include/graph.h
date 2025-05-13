@@ -10,3 +10,15 @@ int numOf_vertices; // nombre de sommets
 int numOf_egdes; // nombre d’arcs
 vertex_t* data; // tableau des sommets, allou´e dynamiquement
 } * graph_t;
+
+//Création d'un graph
+graph_t graph_new(int numOf_vertices,int numOf_egdes,vertex_t* data);
+
+// Retourne "vrai" si le graph g est valide (tous champs > 0) 
+// Retourne 0 sinon
+int graph_is_valid(graph_t g);
+
+//Affiche le graph g
+void graph_print(graph_t g);
+
+#endif
