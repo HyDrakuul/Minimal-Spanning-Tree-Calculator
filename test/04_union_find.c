@@ -59,6 +59,8 @@ int main() {
     ufind_print(repr);
     printf("\n");
 
+    ufind_delete(repr);
+
     fprintf(stderr, "Tests du fichier union_find.c passés avec succès\n");
 
     
