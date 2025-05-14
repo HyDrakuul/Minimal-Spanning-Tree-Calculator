@@ -1,0 +1,75 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <assert.h>
+
+#include <edge.h>
+#include <list_edge.h>
+#include <vertex.h>
+
+void test_vertex_new(){
+    vertex_t s;
+    list_edge_t edges=list_edge_new();
+
+    fprintf(stderr, "## Test des fonctions basiques du module list_edge\n");
+
+    fprintf(stderr, "<= Test : un sommet est bien créé\n");
+    s=vertex_new("Sommet 0",0,0,0,edges);
+    assert(s.name=="Sommet 0" );
+    assert(s.nb_edge==0);
+    assert(s.x==0);
+    assert(s.y==0);
+    assert(s.edges==edges);
+    fprintf(stderr, "=> Test passé avec succès\n" );
+}
+
+void test_vertex_is_valid(){
+    vertex_t s1;
+    vertex_t s2;
+    vertex_t s3;
+    vertex_t s4;
+
+    edge_t e1=edge_new(12, 13, 9.8);
+    edge_t e2 = edge_new(-12, 13, 9.8);
+    edge_t e3 = edge_new(12, -13, 9.8);
+    edge_t e4 = edge_new(12, 13, -9.8);
+
+    list_edge_t edges1=list_edge_new();
+    list_edge_t edges2=list_edge_new();
+    list_edge_t edges3=list_edge_new();
+    list_edge_t edges4=list_edge_new();
+
+    list_edge_add_first(edges1,e1);
+    list_edge_add_first(edges2,e2);
+    list_edge_add_first(edges3,e3);
+    list_edge_add_first(edges4,e4);
+
+    s1=vertex_new("Sommet 0",0,0,0,edges1);
+    s2=vertex_new("Sommet 0",0,0,0,edges2);
+    s3=vertex_new("Sommet 0",0,0,0,edges3);
+    s4=vertex_new("Sommet 0",0,0,0,edges4);
+
+    fprintf(stderr, "## Test de la fonction vertex_is_valid\n");
+    
+    fprintf(stderr, "<= Test : un arc créé avec des valeur >= 0 est bien valide\n");
+
+    assert( vertex_is_valid(s1) );
+    fprintf(stderr, "=> Test passé avec succès\n" );
+
+    fprintf(stderr, "<= Test : un arc créé avec une valeur <0 est bien invalide\n");
+    fprintf(stderr, "Un arc créé avec une valeur < 0 est bien considéré invalide\n");
+    assert( ! vertex_is_valid(s2) );
+
+    assert( ! vertex_is_valid(s3) );
+
+    assert( ! vertex_is_valid(s4) );
+    fprintf(stderr, "=> Test passé avec succès\n" );
+}
+
+int main() {
+  test_vertex_new();
+  test_vertex_is_valid();
+
+  fprintf(stderr, "Tests du fichier 04_vertex.c passés avec succès\n");
+
+  return EXIT_SUCCESS;
+}
