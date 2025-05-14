@@ -21,4 +21,7 @@ void vertex_print(vertex_t s);
 // Retourne 0 sinon
 int vertex_is_valid(vertex_t s);
 
+//Supprime le sommet s et libère la mémoire
+int vertex_delete(vertex_t s);
+
 #endif
