@@ -32,7 +32,7 @@ int fusion(ufind_t partition ,int i, int j){
     return 0;
 }
 
-int print_ufind(ufind_t partition, int taille){
+int ufind_print(ufind_t partition, int taille){
     if(partition== NULL){
         return 1;
     }
@@ -42,7 +42,7 @@ int print_ufind(ufind_t partition, int taille){
     }
     return 0;
 }
-int delete_ufind(ufind_t partition){
+int ufind_delete(ufind_t partition){
     if(partition==NULL){
         return 1;
     }
