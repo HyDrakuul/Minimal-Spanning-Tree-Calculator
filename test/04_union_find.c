@@ -37,7 +37,7 @@ int main() {
     assert( representant(1,repr) == representant(2,repr));
     fprintf(stderr, "=> Fusion OK :\n");
     printf("\n");
-    
+    ufind_print(repr,taille);
 
     // on doit avoir {{0};{1;4;2};{3;5}}
     fprintf(stderr, "<= Fusion des ensembles 3 et 5\n");
@@ -61,7 +61,7 @@ int main() {
     printf("\n");
 
     ufind_delete(repr);
-
+    assert(ufind_delete(repr)==0);
     fprintf(stderr, "Tests du fichier union_find.c passés avec succès\n");
 
     
