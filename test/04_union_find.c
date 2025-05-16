@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <assert.h>
 
-#include <union_find.h>
+#include "union_find.c"
 
 
 
@@ -19,7 +19,7 @@ int main() {
 
     // on doit avoir {{0};{1};{2};{3};{4};{5}}
     fprintf(stderr, "=> Affichage de la partition {{0};{1};{2};{3};{4};{5}} :\n");
-    ufind_print(repr);
+    ufind_print(repr,taille);
     printf("\n");
 
     // on doit avoir {{0};{1;4};{2};{3};{5}}
@@ -37,6 +37,7 @@ int main() {
     assert( representant(1,repr) == representant(2,repr));
     fprintf(stderr, "=> Fusion OK :\n");
     printf("\n");
+    
 
     // on doit avoir {{0};{1;4;2};{3;5}}
     fprintf(stderr, "<= Fusion des ensembles 3 et 5\n");
@@ -56,7 +57,7 @@ int main() {
     printf("\n");
 
     fprintf(stderr, "=> Affichage de la partition finale {{0};{1;4;2;3;5}} :\n");
-    ufind_print(repr);
+    ufind_print(repr,taille);
     printf("\n");
 
     ufind_delete(repr);
