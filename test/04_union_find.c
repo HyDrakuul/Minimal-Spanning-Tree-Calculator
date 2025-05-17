@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <assert.h>
 
-#include "union_find.c"
+#include <union_find.h>
 
 
 
