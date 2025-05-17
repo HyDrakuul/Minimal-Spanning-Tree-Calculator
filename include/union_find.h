@@ -10,8 +10,8 @@ int representant(int j, ufind_t partition);
 //fusion de deux ensembles dont les reprénsentants sont i et j, ainsi, le représentant de l'ensemble i devient celui de j et de tout les éléments qui y sont contenus
 
 int fusion(ufind_t partition ,int i, int j);
-// afficher la partition en precisant pour chaque élément quel est sont parent
-void afficher_ufind(ufind_t partition);
+// afficher la partition
+int ufind_print(ufind_t partition,int taille);
 // liberer la mémoire
-void supprimer_ufind(ufind_t partition);
+int ufind_delete(ufind_t partition);
 #endif
