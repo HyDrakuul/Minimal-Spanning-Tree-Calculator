@@ -35,5 +35,14 @@ int vertex_is_valid(vertex_t s){
 
 //Supprime le sommet s et libère la mémoire
 int vertex_delete(vertex_t s){
-    
+    list_edge_t p = s->edges;
+    while ( ! list_edge_is_empty(p) ) {
+    p = list_edge_del_first(p);
+    }
+    if(list_edge_is_empty(p)){
+        return 1;
+    }
+    else{
+        return 0;
+    }
 }
