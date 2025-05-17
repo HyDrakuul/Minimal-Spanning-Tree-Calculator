@@ -26,4 +26,9 @@ size_t list_edge_length(list_edge_t l);
 // Affiche les arcs de la liste l
 void list_edge_print(list_edge_t l);
 
+//Supprime le premier élément de l
+list_edge_t list_edge_del_first( list_edge_t l );
+
+list_edge_t list_edge_delete(list_edge_t l);
+
 #endif
