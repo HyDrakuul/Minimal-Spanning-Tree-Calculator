@@ -4,10 +4,10 @@
 #include "vertex.h"
 
 // Création d'un sommet
-vertex_t vertex_new(char *name,int nb_edge,double x,double y, list_edge_t edges){
+vertex_t vertex_new(char *name,int vertex_id,double x,double y, list_edge_t edges){
     vertex_t s;
     s.name=name;
-    s.nb_edge=nb_edge;
+    s.vertex_id=vertex_id;
     s.x=x;
     s.y=y;
     s.edges=edges;
@@ -16,7 +16,7 @@ vertex_t vertex_new(char *name,int nb_edge,double x,double y, list_edge_t edges)
 
 //Afficher le sommet s
 void vertex_print(vertex_t s){
-    printf("Name:%c ; Number:%d ; Coordinates:%lf,%lf\n",*s.name,s.nb_edge,s.x,s.y);
+    printf("Name:%c ; Number:%d ; Coordinates:%lf,%lf\n",*s.name,s.vertex_id,s.x,s.y);
     list_edge_print(s.edges);
 }
 

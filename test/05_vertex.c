@@ -15,7 +15,7 @@ void test_vertex_new(){
     fprintf(stderr, "<= Test : un sommet est bien créé\n");
     s=vertex_new("Sommet 0",0,0,0,edges);
     assert(s.name=="Sommet 0" );
-    assert(s.nb_edge==0);
+    assert(s.vertex_id==0);
     assert(s.x==0);
     assert(s.y==0);
     assert(s.edges==edges);
