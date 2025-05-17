@@ -46,7 +46,9 @@ void list_edge_print(list_edge_t l) {
 
 list_edge_t list_edge_del_first( list_edge_t l ) {
   list_edge_t p;
-  assert ( ! list_edge_is_empty( l ) ) ;
+  if( list_edge_is_empty( l )){
+    return NULL;
+  }
   p = l->next;
   free( l );
   return p;
@@ -57,6 +59,6 @@ int list_edge_delete(list_edge_t l) {
   while ( ! list_edge_is_empty(p) ) {
     p = list_edge_del_first(p);
   }
-  if(list_edge_is_empty(p)){return 1;}
-  else{return 0;}
+  if(list_edge_is_empty(p)){return 0;}
+  else{return 1;}
 }

@@ -52,16 +52,16 @@ void test_vertex_is_valid(){
     
     fprintf(stderr, "<= Test : un arc créé avec des valeur >= 0 est bien valide\n");
 
-    assert( vertex_is_valid(s1) );
+    assert( vertex_is_valid(s1)==0 );
     fprintf(stderr, "=> Test passé avec succès\n" );
 
     fprintf(stderr, "<= Test : un arc créé avec une valeur <0 est bien invalide\n");
     fprintf(stderr, "Un arc créé avec une valeur < 0 est bien considéré invalide\n");
-    assert( ! vertex_is_valid(s2) );
+    assert( vertex_is_valid(s2)==1 );
 
-    assert( ! vertex_is_valid(s3) );
+    assert( vertex_is_valid(s3)==1 );
 
-    assert( ! vertex_is_valid(s4) );
+    assert( vertex_is_valid(s4)==1 );
     fprintf(stderr, "=> Test passé avec succès\n" );
 }
 
@@ -84,7 +84,7 @@ void test_vertex_delete(){
 
   fprintf(stderr, "## Test de la fonction vertex_delete\n");
 
-  assert(vertex_delete(s));
+  assert(vertex_delete(s)==0);
   
   fprintf(stderr, "=> Test passé avec succès\n" );
 
