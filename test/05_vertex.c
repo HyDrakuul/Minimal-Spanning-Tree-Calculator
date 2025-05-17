@@ -65,9 +65,35 @@ void test_vertex_is_valid(){
     fprintf(stderr, "=> Test passé avec succès\n" );
 }
 
+void test_vertex_delete(){
+  vertex_t s;
+
+  edge_t e1 = edge_new(0, 1, 1);
+  edge_t e2 = edge_new(1, 2, 2);
+  edge_t e3 = edge_new(2, 3, 3);
+  edge_t e4 = edge_new(3, 4, 2);
+
+  list_edge_t edges=list_edge_new();
+
+  list_edge_add_first(edges,e1);
+  list_edge_add_first(edges,e2);
+  list_edge_add_first(edges,e3);
+  list_edge_add_first(edges,e4);
+
+  s=vertex_new("Sommet 0",0,0,0,edges);
+
+  fprintf(stderr, "## Test de la fonction vertex_delete\n");
+
+  assert(vertex_delete(s));
+  
+  fprintf(stderr, "=> Test passé avec succès\n" );
+
+}
+
 int main() {
   test_vertex_new();
   test_vertex_is_valid();
+  test_vertex_delete();
 
   fprintf(stderr, "Tests du fichier 04_vertex.c passés avec succès\n");
 
