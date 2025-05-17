@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <assert.h>
 
-#include "union_find.c"
+#include <union_find.h>
 
 
 
@@ -60,8 +60,8 @@ int main() {
     ufind_print(repr,taille);
     printf("\n");
 
-    ufind_delete(repr);
     assert(ufind_delete(repr)==0);
+    assert(NULL != repr);
     fprintf(stderr, "Tests du fichier union_find.c passés avec succès\n");
 
     
