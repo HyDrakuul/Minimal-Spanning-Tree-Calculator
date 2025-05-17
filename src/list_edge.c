@@ -44,3 +44,17 @@ void list_edge_print(list_edge_t l) {
   printf(")\n");
 }
 
+list_edge_t list_edge_del_first( list_edge_t l ) {
+  list_edge_t p;
+  assert ( ! list_edge_is_empty( l ) ) ;
+  p = l->next;
+  free( l );
+  return p;
+}
+
+list_edge_t list_edge_delete(list_edge_t l) {
+  list_edge_t p = l;
+  while ( ! list_edge_is_empty(p) ) {
+    p = list_edge_del_first(p);
+  }
+}
