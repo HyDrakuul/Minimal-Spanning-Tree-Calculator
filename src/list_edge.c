@@ -52,9 +52,11 @@ list_edge_t list_edge_del_first( list_edge_t l ) {
   return p;
 }
 
-list_edge_t list_edge_delete(list_edge_t l) {
+int list_edge_delete(list_edge_t l) {
   list_edge_t p = l;
   while ( ! list_edge_is_empty(p) ) {
     p = list_edge_del_first(p);
   }
+  if(list_edge_is_empty(p)){return 1;}
+  else{return 0;}
 }
