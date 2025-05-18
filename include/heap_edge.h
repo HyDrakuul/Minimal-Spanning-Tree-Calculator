@@ -3,6 +3,8 @@
 
 #include "edge.h"
 
+
+//Structure en tas dont la racine est l'arc de valuation la plus faible
 typedef
   struct {
     edge_t* data; // tableau d'arcs allou´e dynamiquement
@@ -18,24 +20,22 @@ heap_edge_t heap_edge_new(int max_size);
 int heap_edge_is_empty(heap_edge_t tas);
 
 //Ajoute un sommet au tas (respecte la propriété d'ordre partiel)
-//Retourne 1 si réussi et 0 sinon
+//Retourne 0 si réussi
+// Attention, passage par addresse
 int heap_edge_add(edge_t v, heap_edge_t* ptas);
 
 //Retourne la racine du tas (sans la supprimer)
 edge_t heap_edge_get_min(heap_edge_t tas);
 
+// Retourne l'indice du plus petit des enfants, ou -1 s'il n'y en a pas (cas où on a une feuille par ex)
+int heap_edge_lowest_child(heap_edge_t tas, int indice);
+
 //Supprime la racine du tas (maintient sa propriété d'ordre partiel)
-//Retourne 1 si réussi et 0 sinon
+//Retourne 0 si réussi
 int heap_edge_remove_min(heap_edge_t* ptas);
 
 //Supprime tous les éléments et libère la mémoire.
 void heap_edge_delete(heap_edge_t* ptas);
-
-//Initialise un tas avec le tableau tab
-heap_edge_t heap_edge_init(edge_t* tab, int max_size) ;
-
-//Retourne 1 si le tas respecte bien la propriété d'ordre partiel et 0 sinon
-int heap_edge_is_valid(heap_edge_t tas) ;
 
 //Affiche le contenu du tas
 void heap_edge_print(heap_edge_t tas) ;
