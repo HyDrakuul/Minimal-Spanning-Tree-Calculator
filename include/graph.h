@@ -24,4 +24,8 @@ void graph_print(graph_t g);
 //Chercher le graph g.txt en graph_t
 graph_t graph_conversion(File* g);
 
+//Supprime le graph g et libère la mémoire
+//Renvoie 0 si la mémoire est bien libéré et 1 sinon
+int graph_delete(graph_t g);
+
 #endif
