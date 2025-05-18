@@ -64,5 +64,6 @@ int main() {
     assert(NULL != repr);
     fprintf(stderr, "Tests du fichier union_find.c passés avec succès\n");
 
+    return EXIT_SUCCESS;
     
 }
