@@ -5,7 +5,7 @@
 #include "graph.h"
 
 //Création d'un graph
-graph_t graph_new(int numOf_vertices,int numOf_egdes,vertex_t* data){
+graph_t graph_new(int numOf_vertices,int numOf_edges,vertex_t* data){
     // Allouer le graph
     graph_t g = calloc(1,sizeof(graph_t));
     if (!g) {
@@ -13,7 +13,7 @@ graph_t graph_new(int numOf_vertices,int numOf_egdes,vertex_t* data){
         return NULL;
     }
     g->numOf_vertices = numOf_vertices;
-    g->numOf_egdes = numOf_egdes;
+    g->numOf_edges = numOf_edges;
     // Allouer et copier les sommets
     g->data = malloc(numOf_vertices * sizeof(vertex_t));
     if (!g->data) {
@@ -44,7 +44,7 @@ int graph_is_valid(graph_t g){
 //Affiche le graph g
 void graph_print(graph_t g){
     //Affichage du nombre de sommets et d'arcs dans le graph g
-    printf("Number of vertex:%d ; Number of edges :%d\n",g->numOf_vertices,g->numOf_egdes);
+    printf("Number of vertex:%d ; Number of edges :%d\n",g->numOf_vertices,g->numOf_edges);
     vertex_t* s=g->data;
     for(int i=0;i<g->numOf_vertices;i++){
         //Affichage des sommets du graph g
@@ -66,7 +66,7 @@ graph_t graph_conversion(FILE* g){
         return NULL;
     }
     // Lire nombre de sommets et d’arcs
-    fscanf(g, "%d %d", &graph->numOf_vertices, &graph->numOf_egdes);
+    fscanf(g, "%d %d", &graph->numOf_vertices, &graph->numOf_edges);
     // Allouer la mémoire pour les sommets
     graph->data = malloc(graph->numOf_vertices * sizeof(vertex_t));
     if (!graph->data) {
