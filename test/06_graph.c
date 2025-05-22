@@ -116,6 +116,10 @@ void test_graph_conversion(){
 }
 void test_graph_delete(){
     fprintf(stderr, "## Test de la fonction graph_delete\n");
+
+    vertex_t * data = calloc(3,sizeof(vertex_t));
+    assert(data !=NULL);
+    
     graph_t g =graph_new(3,3,data);
     
     list_edge_t edges0=list_edge_new();
@@ -131,8 +135,6 @@ void test_graph_delete(){
     list_edge_add_first(edges1,e1);
     list_edge_add_first(edges2,e2);
 
-    vertex_t * data = calloc(3,sizeof(vertex_t));
-    assert(data !=NULL);
     data[0]=vertex_new("Sommet 0", 0,0,0,edges0);
     data[1]=vertex_new("Sommet 1", 1,0,1,edges1);  
     data[2]=vertex_new("Sommet 2",2,1,0,edges2);
