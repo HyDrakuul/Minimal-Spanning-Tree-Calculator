@@ -22,7 +22,7 @@ edge_t edge_new(int id_departure, int id_arrival, double cost) {
 }
 
 int edge_is_valid(edge_t e) {
-  return e.id_departure >= 0 && e.id_arrival >= 0 && e.cost >= 0;  
+  return !(e.id_departure >= 0 && e.id_arrival >= 0 && e.cost >= 0);  
 }
 
 void edge_print(edge_t e) { 

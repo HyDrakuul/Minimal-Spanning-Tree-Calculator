@@ -20,17 +20,17 @@ void vertex_print(vertex_t s){
     list_edge_print(s.edges);
 }
 
-// Retourne "vrai" si le sommet s est valide (tous champs > 0 de chaque arc) 
-// Retourne 0 sinon
+// Retourne 0 si le sommet s est valide (tous champs > 0 de chaque arc) 
+// Retourne 1 sinon
 int vertex_is_valid(vertex_t s){
     list_edge_t p=s.edges;
     while(p!=NULL){
-        if(edge_is_valid(p->val)==0){
-            return 0;
+        if(edge_is_valid(p->val)==1){
+            return 1;
         }
         p=p->next;
     }
-    return 1;
+    return 0;
 }
 
 //Supprime le sommet s et libère la mémoire

@@ -24,19 +24,19 @@ void test_edge_is_valid() {
 
   fprintf(stderr, "<= Test : un arc créé avec des valeur >= 0 est bien valide\n");
   e = edge_new(12, 13, 9.8);
-  assert( edge_is_valid(e) );
+  assert( !edge_is_valid(e) );
   fprintf(stderr, "=> Test passé avec succès\n" );
 
   fprintf(stderr, "<= Test : un arc créé avec une valeur <0 est bien invalide\n");
   fprintf(stderr, "Un arc créé avec une valeur < 0 est bien considéré invalide\n");
   e = edge_new(-12, 13, 9.8);
-  assert( ! edge_is_valid(e) );
+  assert( edge_is_valid(e) );
 
   e = edge_new(12, -13, 9.8);
-  assert( ! edge_is_valid(e) );
+  assert( edge_is_valid(e) );
 
   e = edge_new(12, 13, -9.8);
-  assert( ! edge_is_valid(e) );
+  assert( edge_is_valid(e) );
   fprintf(stderr, "=> Test passé avec succès\n" );
 }
 

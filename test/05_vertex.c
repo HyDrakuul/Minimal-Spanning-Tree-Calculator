@@ -15,7 +15,7 @@ void test_vertex_new(){
 
     fprintf(stderr, "<= Test : un sommet est bien créé\n");
     s=vertex_new("Sommet 0",0,0,0,edges);
-    assert(strcmp(s.name,"Sommet 0"));
+    assert(strcmp(s.name,"Sommet 0")==0);
     assert(s.vertex_id==0);
     assert(s.x==0);
     assert(s.y==0);
@@ -92,6 +92,9 @@ void test_vertex_delete(){
 }
 
 int main() {
+  test_vertex_new();
+  test_vertex_is_valid();
+  test_vertex_delete();
   
   // On commence par créer un sommet simple, pour tester l'affichage
 
