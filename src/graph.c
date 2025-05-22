@@ -90,7 +90,7 @@ graph_t graph_conversion(FILE* g){
         graph->data[i].vertex_id = id;
         graph->data[i].x = x;
         graph->data[i].y = y;
-        strncpy(graph->data[i].name, name, sizeof(graph->data[i].name));
+        strncpy(graph->data[i].name, name, 32);
     }
     // Lire jusqu'à la ligne "arc du graphe"
     while (fgets(buffer, sizeof(buffer), g)) {
