@@ -52,10 +52,10 @@ int heap_edge_lowest_child(heap_edge_t tas, int indice) {int sl_child; //smalles
   
 
     sl_child = -1;
-    if (HEAP_LEFTSON(indice)<tas.number ) sl_child = HEAP_LEFTSON(indice);
-    if (HEAP_RIGHTSON(indice)<tas.number) {
+    if (HEAP_EDGE_LEFTSON(indice)<tas.number ) sl_child = HEAP_EDGE_LEFTSON(indice);
+    if (HEAP_EDGE_RIGHTSON(indice)<tas.number) {
         if (tas.data[sl_child].cost > tas.data[HEAP_EDGE_RIGHTSON(indice)].cost) {
-        sl_child = HEAP_RIGHTSON(indice);
+        sl_child = HEAP_EDGE_RIGHTSON(indice);
         }
     }
     return sl_child;
@@ -65,12 +65,12 @@ int heap_edge_lowest_child(heap_edge_t tas, int indice) {int sl_child; //smalles
 int heap_edge_remove_min(heap_edge_t* ptas) {
     int i,j; edge_t temp;
 
-    if (heap_is_empty(*ptas)) return 1;
+    if (heap_edge_is_empty(*ptas)) return 1;
     
     i = 0;
     ptas->data[0] = ptas->data[ptas->number-1];
     ptas->number--;
-    j = heap_edge_lowest_son(*ptas,i);
+    j = heap_edge_lowest_child(*ptas,i);
 
     while(-1 != j) {
         if (ptas->data[i].cost > ptas->data[j].cost) { //si le parent est plus grand on echange
@@ -78,7 +78,7 @@ int heap_edge_remove_min(heap_edge_t* ptas) {
         ptas->data[j] = ptas->data[i];
         ptas->data[i] = temp; 
         i = j;
-        j = heap_edge_lowest_son(*ptas,i);
+        j = heap_edge_lowest_child(*ptas,i);
         } 
         else {
         j=-1;

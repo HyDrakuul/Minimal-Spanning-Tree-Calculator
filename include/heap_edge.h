@@ -1,6 +1,8 @@
 #ifndef _HEAP_EDGE_H
 #define _HEAP_EDGE_H
 
+#include <stdio.h>
+#include <stdlib.h>
 #include "edge.h"
 
 
