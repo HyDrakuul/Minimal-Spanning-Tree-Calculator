@@ -111,6 +111,7 @@ int heap_vertex_update(heap_vertex_t* ptas, int ver_id, int* cost, int newcost) 
     if (cost[ver_id] == newcost) return 0;
     // cas où on augmente la valeur
     if (cost[ver_id] < newcost) {
+        cost[ver_id] = newcost;
         i = ptas->emplacement_tab[ver_id];
         j = heap_vertex_lowest_child(*ptas,i,cost);
         while(-1 != j) { //on doit faire redescendre le sommet
@@ -131,6 +132,7 @@ int heap_vertex_update(heap_vertex_t* ptas, int ver_id, int* cost, int newcost) 
     }
     }
     else {//cas où on diminue la valeur
+        cost[ver_id] = newcost;
         i = ptas->emplacement_tab[ver_id];
         isnt_ordered = 1; //cette variable booléenne aura pour but de savoir quand s'arrêter dans l'échange parent/enfant.
         while (0 != i && isnt_ordered ) {
