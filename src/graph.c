@@ -7,7 +7,7 @@
 //Création d'un graph
 graph_t graph_new(int numOf_vertices,int numOf_edges,vertex_t* data){
     // Allouer le graph
-    graph_t g = calloc(1,sizeof(graph_t));
+    graph_t g = calloc(1,sizeof(*g));
     if (!g) {
         fprintf(stderr, "échec d'allocation de mémoire\n");
         return NULL;
@@ -15,10 +15,9 @@ graph_t graph_new(int numOf_vertices,int numOf_edges,vertex_t* data){
     g->numOf_vertices = numOf_vertices;
     g->numOf_edges = numOf_edges;
     // Allouer et copier les sommets
-    g->data = malloc(numOf_vertices * sizeof(vertex_t));
+    g->data = calloc(numOf_vertices, sizeof(*g->data));
     if (!g->data) {
         fprintf(stderr,"échec d'allocation de mémoire\n");
-        free(g);
         return NULL;
     }
     for (int i = 0; i < numOf_vertices; ++i) {
@@ -31,6 +30,9 @@ graph_t graph_new(int numOf_vertices,int numOf_edges,vertex_t* data){
 // Retourne "vrai" si le graph g est valide (tous champs > 0) 
 // Retourne 0 sinon
 int graph_is_valid(graph_t g){
+    if (!g) { //si le graph vaut null
+        return 1;
+    }
     //Vérification que le nombre d'aretes et de sommets soient positifs
     if(g->numOf_vertices<0 || g->numOf_edges<0){
         return 1;
@@ -42,6 +44,11 @@ int graph_is_valid(graph_t g){
             return 1; //Si un sommet n'est pas valide
         }
     }
+    //Vérification que les sommets de départ et d'arrivée du graphe sont bien dans le graphe
+    // for (int i=0; i<g->numOf_edges; i++) {
+    //     list_edge_t edges = g->data[i].edges; //arcs dans ce sommet
+        
+    // }
     return 0;
 }
 
@@ -59,50 +66,57 @@ void graph_print(graph_t g){
 }
 
 //Chercher le graph g.txt en graph_t
-graph_t graph_conversion(FILE* g){
+graph_t graph_conversion(FILE* g){int numOf_vertices,numOf_edges; 
+
+    int id,id_departure,id_arrival;
+    double cost;
+    double x, y;
+    char name[32];
+
     if (g == NULL) {
         fprintf(stderr, "Erreur : fichier invalide\n");
         return NULL;
     }
-    graph_t graph = malloc(sizeof(graph_t));
-    if (!graph) {
-        fprintf(stderr, "Erreur : allocation mémoire du graphe échouée\n");
-        return NULL;
-    }
     // Lire nombre de sommets et d’arcs
-    fscanf(g, "%d %d", &graph->numOf_vertices, &graph->numOf_edges);
+    fscanf(g, "%d %d\n", &numOf_vertices, &numOf_edges);
     // Allouer la mémoire pour les sommets
-    graph->data = malloc(graph->numOf_vertices * sizeof(vertex_t));
-    if (!graph->data) {
+    vertex_t * data = calloc(numOf_vertices,sizeof(*data));
+    if (!data) {
         fprintf(stderr, "Erreur : allocation mémoire des sommets échouée\n");
-        free(graph);
         return NULL;
     }
     // Lire jusqu'à la ligne "Sommets du graphe"
-    char buffer[256];
-    while (fgets(buffer, sizeof(buffer), g)) {
-        if (strstr(buffer, "Sommets du graphe")) {
-            break;
-        }
+    char buffer1[256];
+    char buffer2[256];
+    char buffer3[256];
+    fscanf(g,"%s %s %s\n",buffer1,buffer2,buffer3);
+    if (0!=strcmp(buffer1, "Sommets")) {
+        fprintf(stderr, "Erreur : Problème de syntaxe fichier\n");
+        return NULL;
     }
     // Lire les sommets
-    for (int i = 0; i < graph->numOf_vertices; i++) {
-        int id;
-        float x, y;
-        char name[32];
-        fscanf(g, "%d %f %f %s", &id, &x, &y, name);
-        graph->data[i].vertex_id = id;
-        graph->data[i].x = x;
-        graph->data[i].y = y;
-        strncpy(graph->data[i].name, name, 32);
+    for (int i = 0; i < numOf_vertices; i++) {
+        fscanf(g, "%d %lf %lf %s\n", &id, &x, &y, name);
+        data[id].vertex_id = id;
+        data[id].x = x;
+        data[id].y = y;
+        data[id].name= name;
+        data[id].edges = list_edge_new();
     }
     // Lire jusqu'à la ligne "arc du graphe"
-    while (fgets(buffer, sizeof(buffer), g)) {
-        if (strstr(buffer, "arc du graphe")) {
-            break;
-        }
+    fgets(buffer1, sizeof(buffer1), g);
+    if (!strcmp(buffer1, "arc du graphe : départ arrivée valeur")) {
+        fprintf(stderr, "Erreur : Problème de syntaxe fichier\n");
+        return NULL;
     }
-    return graph;
+
+    // Lire les arcs
+    for (int i = 0; i < numOf_edges; i++) {
+        fscanf(g, "%d %d %lf", &id_departure, &id_arrival, &cost);
+        data[id_departure].edges=list_edge_add_first(data[id_departure].edges,edge_new(id_departure,id_arrival,cost));
+        data[id_arrival].edges=list_edge_add_first(data[id_arrival].edges,edge_new(id_arrival,id_departure,cost));
+    }
+    return graph_new(numOf_vertices,numOf_edges,data);
 }
 
 int graph_delete(graph_t g) {
