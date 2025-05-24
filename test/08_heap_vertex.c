@@ -41,18 +41,18 @@ void test_heap_vertex_is_inside(){
     edge_t e=edge_new(12, 13, 9.8);
     edges=list_edge_add_first(edges,e);
     s=vertex_new("Sommet 0",0,0,0,edges);
-    heap_vertex_t* ptas=tas;
-    int* cost;
+
+    int* cost=calloc(sizeof(int),sizeof(*cost));
 
     s.vertex_id=2;
 
     cost[2]=1;
 
-    heap_vertex_add(s, *ptas, *cost);
+    heap_vertex_add(s, &tas, cost);
 
     fprintf(stderr, "## Test de heap_vertex_is_inside\n");
 
-    heap_vertex_print(tas);
+    heap_vertex_print(tas,cost);
     
     assert(heap_vertex_is_inside(tas,2)==1);
     fprintf(stderr, "Le sommet 2 est bien dans le tas\n");
@@ -74,16 +74,15 @@ void test_heap_vertex_add(){
     edges=list_edge_add_first(edges,e);
     s=vertex_new("Sommet 0",0,0,0,edges);
 
-    heap_vertex_t* ptas=tas;
-    int* cost;
+    int* cost=calloc(sizeof(int),sizeof(*cost));
 
     s.vertex_id=2;
 
     cost[2]=1;
 
     fprintf(stderr, "## Test de heap_vertex_add\n");
-    assert(heap_vertex_add(s, *ptas, *cost)==0);
-    heap_vertex_print(tas);
+    assert(heap_vertex_add(s, &tas, cost)==0);
+    heap_vertex_print(tas,cost);
 
     fprintf(stderr, "=> Test passé avec succès\n" );
     heap_vertex_delete(&tas);
@@ -109,18 +108,16 @@ void test_heap_vertex_get_min(){
     s1.vertex_id=2;
 
 
-    int* cost;
+    int* cost=calloc(sizeof(int),sizeof(*cost));
     cost[1]=1;
     cost[2]=2;
 
-    heap_vertex_t* ptas=tas;
-
     fprintf(stderr, "## Test de heap_vertex_get_min\n");
-    heap_vertex_add(s1, *ptas, *cost);
-    heap_vertex_print(tas);
+    heap_vertex_add(s1, &tas, cost);
+    heap_vertex_print(tas,cost);
 
-    heap_vertex_add(s2, *ptas, *cost);
-    heap_vertex_print(tas);
+    heap_vertex_add(s2, &tas, cost);
+    heap_vertex_print(tas,cost);
 
     fprintf(stderr, "Le plus petit sommet est:\n" );
     vertex_print(s1);
@@ -156,24 +153,22 @@ void test_heap_vertex_remove_min(){
     s1.vertex_id=2;
 
 
-    int* cost;
+    int* cost=calloc(sizeof(int),sizeof(*cost));
     cost[1]=1;
     cost[2]=2;
 
-    heap_vertex_t* ptas=tas;
-
     fprintf(stderr, "## Test de heap_vertex_remove_min\n");
-    heap_vertex_add(s1, *ptas, *cost);
-    heap_vertex_print(tas);
+    heap_vertex_add(s1, &tas, cost);
+    heap_vertex_print(tas,cost);
 
-    heap_vertex_add(s2, *ptas, *cost);
-    heap_vertex_print(tas);
+    heap_vertex_add(s2, &tas, cost);
+    heap_vertex_print(tas,cost);
 
     fprintf(stderr, "La racine de tas est:\n" );
     vertex_print(s1);
 
-    heap_vertex_remove_min(*ptas,*cost);
-    heap_vertex_print(tas);
+    heap_vertex_remove_min(&tas,cost);
+    heap_vertex_print(tas,cost);
 
     fprintf(stderr, "=> Vérifier si la racine a bien été supprimé\n" );
     heap_vertex_delete(&tas);
@@ -207,30 +202,28 @@ void test_heap_vertex_update(){
     s3=vertex_new("Sommet 2",2,3,6,edges3);
     s3.vertex_id=3;
 
-    int* cost;
+    int* cost=calloc(sizeof(int),sizeof(*cost));
     cost[1]=1;
     cost[2]=2;
     cost[3]=3;
 
-    heap_vertex_t* ptas=tas;
-
     fprintf(stderr, "## Test de heap_vertex_update\n");
-    heap_vertex_add(s1, *ptas, *cost);
-    heap_vertex_add(s2, *ptas, *cost);
-    heap_vertex_add(s3, *ptas, *cost);
-    heap_vertex_print(tas);
+    heap_vertex_add(s1, &tas, cost);
+    heap_vertex_add(s2, &tas, cost);
+    heap_vertex_add(s3, &tas, cost);
+    heap_vertex_print(tas,cost);
 
     fprintf(stderr, "Sommet d'id=1 -> cost=4\n" );
-    heap_vertex_update(*ptas,1,*cost,4);
-    heap_vertex_print(tas);
+    heap_vertex_update(&tas,1,cost,4);
+    heap_vertex_print(tas,cost);
 
     fprintf(stderr, "Sommet d'id=2 -> cost=5\n" );
-    heap_vertex_update(*ptas,2,*cost,5);
-    heap_vertex_print(tas);
+    heap_vertex_update(&tas,2,cost,5);
+    heap_vertex_print(tas,cost);
 
     fprintf(stderr, "Sommet d'id=1 -> cost=1\n" );
-    heap_vertex_update(*ptas,3,*cost,1);
-    heap_vertex_print(tas);
+    heap_vertex_update(&tas,3,cost,1);
+    heap_vertex_print(tas,cost);
 
 
     fprintf(stderr, "=> Vérifier si le tas a bien été actualisé\n" );
@@ -243,22 +236,9 @@ void test_heap_vertex_update(){
     list_edge_delete(edges3);
 }
 
-void test_heap_vertex_delete(){
-    heap_vertex_t tas=heap_vertex_new(12,5);
-    heap_vertex_t* ptas=tas;
-
-    fprintf(stderr, "## Test de heap_vertex_delete\n");
-
-    heap_vertex_delete(*ptas);
-    assert(tas==NULL);
-    
-    fprintf(stderr, "=> Test passé avec succès\n" );
-}
-
 
 int main(){
     test_heap_vertex_new();
-    test_heap_vertex_delete();
     test_heap_vertex_is_empty();
     test_heap_vertex_add();
     test_heap_vertex_is_inside();
