@@ -107,14 +107,14 @@ int main() {
   edge_t edge;
 
   edge = edge_new(0,1,10); // il faut faire les deux sens
-  list_edge_add_first(edges_list,edge);
+  edges_list = list_edge_add_first(edges_list,edge);
   edge = edge_new(1,0,10);
-  list_edge_add_first(edges_list,edge);
+  edges_list = list_edge_add_first(edges_list,edge);
 
   edge = edge_new(0,1,2); // il faut faire les deux sens
-  list_edge_add_first(edges_list,edge);
+  edges_list = list_edge_add_first(edges_list,edge);
   edge = edge_new(1,0,10);
-  list_edge_add_first(edges_list,edge);
+  edges_list = list_edge_add_first(edges_list,edge);
 
   vertex_t vertex;
   vertex = vertex_new("Paris",0,0,0,edges_list);
