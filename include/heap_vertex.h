@@ -49,7 +49,7 @@ int heap_vertex_update(heap_vertex_t* ptas, int ver_id, int* cost, int newcost);
 void heap_vertex_delete(heap_vertex_t* ptas);
 
 //Affiche le contenu du tas (dans l'ordre)
-void heap_vertex_print(heap_vertex_t tas) ;
+void heap_vertex_print(heap_vertex_t tas,int * cost) ;
 
 
 #define HEAP_VERTEX_FATHER(i) ( ((i)-1)/2)
