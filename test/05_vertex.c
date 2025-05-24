@@ -11,7 +11,7 @@ void test_vertex_new(){
     vertex_t s;
     list_edge_t edges=list_edge_new();
     edge_t e=edge_new(12, 13, 9.8);
-    list_edge_add_first(edges,e);
+    edges=list_edge_add_first(edges,e);
 
     fprintf(stderr, "## Test de vertex_new\n");
 
@@ -41,10 +41,10 @@ void test_vertex_is_valid(){
     list_edge_t edges3=list_edge_new();
     list_edge_t edges4=list_edge_new();
 
-    list_edge_add_first(edges1,e1);
-    list_edge_add_first(edges2,e2);
-    list_edge_add_first(edges3,e3);
-    list_edge_add_first(edges4,e4);
+    edges1=list_edge_add_first(edges1,e1);
+    edges2=list_edge_add_first(edges2,e2);
+    edges3=list_edge_add_first(edges3,e3);
+    edges4=list_edge_add_first(edges4,e4);
 
     s1=vertex_new("Sommet 0",0,0,0,edges1);
     s2=vertex_new("Sommet 0",0,0,0,edges2);
