@@ -63,7 +63,6 @@ vertex_t heap_vertex_get_min(heap_vertex_t tas) {
 }
 
 int heap_vertex_lowest_child(heap_vertex_t tas, int indice, int* cost) {int sl_child; //smallest child
-  
 
     sl_child = -1;
     if (HEAP_VERTEX_LEFTSON(indice)<tas.number ) sl_child = HEAP_VERTEX_LEFTSON(indice);
@@ -107,9 +106,52 @@ int heap_vertex_remove_min(heap_vertex_t* ptas, int* cost) {
     return 0;
 }
 
-int heap_vertex_update(heap_vertex_t* ptas, int ver_id, int* cost) {
-    //todo
-    return 1;
+int heap_vertex_update(heap_vertex_t* ptas, int ver_id, int* cost, int newcost) {int i,j,isnt_ordered;vertex_t temp,parent,child;
+    // cas où rien n'a changé
+    if (cost[ver_id] == newcost) return 0;
+    // cas où on augmente la valeur
+    if (cost[ver_id] < newcost) {
+        i = ptas->emplacement_tab[ver_id];
+        j = heap_vertex_lowest_child(*ptas,i,cost);
+        while(-1 != j) { //on doit faire redescendre le sommet
+        if (cost[ptas->data[i].vertex_id] > cost[ptas->data[j].vertex_id]) { //si le parent est plus grand on echange
+        temp = ptas->data[j];
+
+        ptas->data[j] = ptas->data[i];
+        ptas->emplacement_tab[ptas->data[i].vertex_id] = j; //on maj 
+
+        ptas->data[i] = temp; 
+        ptas->emplacement_tab[temp.vertex_id] = i;
+        i = j;
+        j = heap_vertex_lowest_child(*ptas,i,cost);
+        } 
+        else {
+        j=-1;
+        }
+    }
+    }
+    else {//cas où on diminue la valeur
+        i = ptas->emplacement_tab[ver_id];
+        isnt_ordered = 1; //cette variable booléenne aura pour but de savoir quand s'arrêter dans l'échange parent/enfant.
+        while (0 != i && isnt_ordered ) {
+            j = HEAP_VERTEX_FATHER(i);
+            child = ptas->data[i];
+            parent = ptas->data[j];
+
+            isnt_ordered = cost[child.vertex_id] < cost[parent.vertex_id]; //la racine est l'elt de plus petit coût
+            if (isnt_ordered) {
+            ptas->data[j] = child;// on échange
+            ptas->emplacement_tab[child.vertex_id] = j;
+
+            ptas->data[i] = parent;
+            ptas->emplacement_tab[parent.vertex_id] = i;
+            i = j;
+            }
+    }
+
+    }
+
+    return 0;
 }
 
 void heap_vertex_delete(heap_vertex_t* ptas) {

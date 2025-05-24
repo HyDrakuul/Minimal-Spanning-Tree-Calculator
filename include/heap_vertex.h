@@ -44,7 +44,7 @@ int heap_vertex_remove_min(heap_vertex_t* ptas,int* cost);
 
 //Met à jour l'emplacement d'un élément dans le tas
 // ind : 
-int heap_vertex_update(heap_vertex_t* ptas, int ver_id, int* cost);
+int heap_vertex_update(heap_vertex_t* ptas, int ver_id, int* cost, int newcost);
 
 
 //Supprime tous les éléments et libère la mémoire.
