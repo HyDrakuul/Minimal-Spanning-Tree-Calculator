@@ -163,9 +163,10 @@ void heap_vertex_delete(heap_vertex_t* ptas) {
 }
 
 
-void heap_vertex_print(heap_vertex_t tas) {
+void heap_vertex_print(heap_vertex_t tas,int * cost) {
     for (int i = 0; i< tas.number; i++) {
-        vertex_print(tas.data[i]);
+        vertex_print(heap_vertex_get_min(tas));
+        heap_vertex_remove_min(&tas,cost);
     }
     printf("\n");
 }

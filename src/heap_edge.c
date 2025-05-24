@@ -95,7 +95,8 @@ void heap_edge_delete(heap_edge_t* ptas) {
 
 void heap_edge_print(heap_edge_t tas) {
     for (int i = 0; i< tas.number; i++) {
-        edge_print(tas.data[i]);
+        edge_print(heap_edge_get_min(tas));
+        heap_edge_remove_min(&tas);
     }
     printf("\n");
 }
