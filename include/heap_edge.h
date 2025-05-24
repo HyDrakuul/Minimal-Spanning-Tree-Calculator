@@ -29,8 +29,6 @@ int heap_edge_add(edge_t v, heap_edge_t* ptas);
 //Retourne la racine du tas (sans la supprimer)
 edge_t heap_edge_get_min(heap_edge_t tas);
 
-// Retourne l'indice du plus petit des enfants, ou -1 s'il n'y en a pas (cas où on a une feuille par ex)
-int heap_edge_lowest_child(heap_edge_t tas, int indice);
 
 //Supprime la racine du tas (maintient sa propriété d'ordre partiel)
 //Retourne 0 si réussi

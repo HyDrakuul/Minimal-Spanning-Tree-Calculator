@@ -48,7 +48,7 @@ edge_t heap_edge_get_min(heap_edge_t tas) {
     return tas.data[0];
 }
 
-int heap_edge_lowest_child(heap_edge_t tas, int indice) {int sl_child; //smallest child
+static int heap_edge_lowest_child(heap_edge_t tas, int indice) {int sl_child; //smallest child
   
 
     sl_child = -1;

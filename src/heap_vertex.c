@@ -62,7 +62,7 @@ vertex_t heap_vertex_get_min(heap_vertex_t tas) {
     return tas.data[0];
 }
 
-int heap_vertex_lowest_child(heap_vertex_t tas, int indice, int* cost) {int sl_child; //smallest child
+static int heap_vertex_lowest_child(heap_vertex_t tas, int indice, int* cost) {int sl_child; //smallest child
 
     sl_child = -1;
     if (HEAP_VERTEX_LEFTSON(indice)<tas.number ) sl_child = HEAP_VERTEX_LEFTSON(indice);

@@ -35,8 +35,6 @@ int heap_vertex_add(vertex_t v, heap_vertex_t* ptas, int* cost);
 //Retourne la racine du tas (sans la supprimer)
 vertex_t heap_vertex_get_min(heap_vertex_t tas);
 
-//Renvoie l'indice de l'enfant de plus faible coût
-int heap_vertex_lowest_child(heap_vertex_t tas, int indice, int* cost);
 
 //Supprime la racine du tas (maintient sa propriété d'ordre partiel)
 //Retourne 0 si réussi
