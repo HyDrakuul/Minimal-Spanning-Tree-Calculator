@@ -10,8 +10,10 @@
 void test_vertex_new(){
     vertex_t s;
     list_edge_t edges=list_edge_new();
+    edge_t e=edge_new(12, 13, 9.8);
+    list_edge_add_first(edges,e);
 
-    fprintf(stderr, "## Test des fonctions basiques du module list_edge\n");
+    fprintf(stderr, "## Test de vertex_new\n");
 
     fprintf(stderr, "<= Test : un sommet est bien créé\n");
     s=vertex_new("Sommet 0",0,0,0,edges);
@@ -58,6 +60,7 @@ void test_vertex_is_valid(){
 
     fprintf(stderr, "<= Test : un arc créé avec une valeur <0 est bien invalide\n");
     fprintf(stderr, "Un arc créé avec une valeur < 0 est bien considéré invalide\n");
+    vertex_print(s2);
     assert( vertex_is_valid(s2)==1 );
 
     assert( vertex_is_valid(s3)==1 );

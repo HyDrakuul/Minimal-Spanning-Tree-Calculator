@@ -23,12 +23,12 @@ void vertex_print(vertex_t s){
 // Retourne 0 si le sommet s est valide (tous champs > 0 de chaque arc) 
 // Retourne 1 sinon
 int vertex_is_valid(vertex_t s){
-    list_edge_t p=s.edges;
-    while(p!=NULL){
-        if(edge_is_valid(p->val)==1){
+    list_edge_t p;
+    for( p=s.edges; NULL != p ; p = p->next ){
+        edge_t e=p->val;
+        if(e.id_departure < 0 || e.id_arrival < 0 || e.cost < 0){
             return 1;
         }
-        p=p->next;
     }
     return 0;
 }
