@@ -17,9 +17,9 @@ void test_graph_new(){
     edge_t e2=edge_new(2,0,3);
 
 
-    list_edge_add_first(edges0,e0);
-    list_edge_add_first(edges1,e1);
-    list_edge_add_first(edges2,e2);
+    edges0=list_edge_add_first(edges0,e0);
+    edges1=list_edge_add_first(edges1,e1);
+    edges2=list_edge_add_first(edges2,e2);
 
     vertex_t * data = calloc(3,sizeof(vertex_t));
     assert(data !=NULL);
@@ -48,9 +48,9 @@ void test_graph_is_valid(){
     edge_t e2=edge_new(2,0,3);
 
 
-    list_edge_add_first(edges0,e0);
-    list_edge_add_first(edges1,e1);
-    list_edge_add_first(edges2,e2);
+    edges0=list_edge_add_first(edges0,e0);
+    edges1=list_edge_add_first(edges1,e1);
+    edges2=list_edge_add_first(edges2,e2);
 
     vertex_t * data = calloc(3,sizeof(vertex_t));
     assert(data !=NULL);
@@ -84,9 +84,9 @@ void test_graph_print(){
     edge_t e2=edge_new(2,0,3);
 
 
-    list_edge_add_first(edges0,e0);
-    list_edge_add_first(edges1,e1);
-    list_edge_add_first(edges2,e2);
+    edges0=list_edge_add_first(edges0,e0);
+    edges1=list_edge_add_first(edges1,e1);
+    edges2=list_edge_add_first(edges2,e2);
 
     vertex_t * data = calloc(3,sizeof(vertex_t));
     assert(data !=NULL);
@@ -131,9 +131,9 @@ void test_graph_delete(){
     edge_t e2=edge_new(2,0,3);
 
 
-    list_edge_add_first(edges0,e0);
-    list_edge_add_first(edges1,e1);
-    list_edge_add_first(edges2,e2);
+    edges0=list_edge_add_first(edges0,e0);
+    edges1=list_edge_add_first(edges1,e1);
+    edges2=list_edge_add_first(edges2,e2);
 
     data[0]=vertex_new("Sommet 0", 0,0,0,edges0);
     data[1]=vertex_new("Sommet 1", 1,0,1,edges1);  

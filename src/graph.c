@@ -31,10 +31,14 @@ graph_t graph_new(int numOf_vertices,int numOf_edges,vertex_t* data){
 // Retourne "vrai" si le graph g est valide (tous champs > 0) 
 // Retourne 0 sinon
 int graph_is_valid(graph_t g){
+    //Vérification que le nombre d'aretes et de sommets soient positifs
+    if(g->numOf_vertices<0 || g->numOf_edges<0){
+        return 1;
+    }
     vertex_t* s=g->data;
     //Vérification que tous les sommets du graph soit valide
     for(int i=0;i<g->numOf_vertices;i++){
-        if(vertex_is_valid(s[i])!=0){ // si un code d'erreur est renvoyé
+        if(vertex_is_valid(s[i])!=0 ){ // si un code d'erreur est renvoyé
             return 1; //Si un sommet n'est pas valide
         }
     }
