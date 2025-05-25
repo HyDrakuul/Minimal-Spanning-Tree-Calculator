@@ -19,19 +19,20 @@ list_edge_t kruskal(graph_t g){
             l = l->next;
         }
     }
-    while (!heap_edge_is_empty(tas) && list_edge_length(acm) < g->numOf_vertices - 1) {
+    while (!heap_edge_is_empty(tas)) {
         edge_t e = heap_edge_get_min(tas);
-        heap_edge_remove_min(&tas);
+        if(heap_edge_remove_min(&tas)!=0){
+            fprintf(stderr, "Echec de suppression du min\n");
+        }
 
-        int u_root = u[e.id_departure];
-        int v_root = u[e.id_arrival];
+        int u_root = representant(e.id_departure,u);
+        int v_root = representant(e.id_arrival,u);
 
         if (u_root != v_root) {
             acm = list_edge_add_first(acm, e);
-            u[e.id_arrival]=u[e.id_departure];    
+            fusion(u,e.id_departure,e.id_arrival);    
         }
     }
     heap_edge_delete(&tas);
-    
     return acm;
 }

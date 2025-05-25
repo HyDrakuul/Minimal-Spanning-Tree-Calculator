@@ -1,5 +1,5 @@
 #ifndef _KRUSKAL_H
-#define _KRUSKAl_H
+#define _KRUSKAL_H
 
 #include "graph.h"
 

@@ -19,12 +19,13 @@ list_edge_t Prim(int depart, graph_t graph){
     //intitialisation du coût de chaque sommet à +inf
     //initialisation des peres de chaque sommet à inconnu
     for(int i=0;i<n;i++){
+        atteint[i]=0;
         cout[i]=-1;
         previous_edge[i]=edge_new(-1,-1,-1);
     }
     cout[depart]=0;
     
-    heap_vertex_add(graph->data[depart],&atraiter,cout[depart]);
+    heap_vertex_add(graph->data[depart],&atraiter,cout);
     
 
     
@@ -33,21 +34,22 @@ list_edge_t Prim(int depart, graph_t graph){
         vertex_t u = heap_vertex_get_min(atraiter);
         int u_id= u.vertex_id;
         heap_vertex_remove_min(&atraiter,cout);
-        atteint[u_id]=1;
+        atteint[u_id]=1;//u est atteint
         list_edge_t arcs_u = u.edges;
         while(arcs_u != NULL){ 
             edge_t current_edge = arcs_u->val;
             int v_id = (current_edge).id_arrival;
             vertex_t v= graph->data[v_id];
-            if(atteint[v_id]==0 && (cout[v_id]==-1 || (current_edge).cost<cout[v_id])){
+            if(atteint[v_id]==0 && (cout[v_id]==-1 || (current_edge).cost<cout[v_id])){  //cout[v_id]==-1 permet de replacer la comparaison dans le cas où le sommet n'a pas été traiter (car on modélise l'infini par -1)
                 
                 int ancien_cout =cout[v_id];
-                cout[v_id]=(current_edge).cost;
                 previous_edge[v_id]= current_edge;
                 if (heap_vertex_is_inside(atraiter, v_id)==0){
-                    heap_vertex_add(v,&atraiter,cout[v_id]);
-                }else{  
-                    heap_vertex_update(&atraiter,v_id,ancien_cout,cout[v_id]);
+                    cout[v_id]=(current_edge).cost;//on ne le met quici car heap_vertex_update met a jour cout
+                    heap_vertex_add(v,&atraiter,cout);
+                }
+                else{  
+                    heap_vertex_update(&atraiter,v_id,cout,ancien_cout);
                 }
 
             }
@@ -67,7 +69,7 @@ list_edge_t Prim(int depart, graph_t graph){
     free(cout);
     heap_vertex_delete(&atraiter);
     free(previous_edge);
-
+    
 
     return acm;
         
