@@ -17,7 +17,6 @@ list_edge_t kruskal(graph_t g){
     for(int i;i<g->numOf_edges;i++){
         list_edge_t l = g->data[i].edges;
         while (l!=NULL) {
-            list_edge_t p = l;
             m=l->val.id_departure;
             n=l->val.id_arrival;
             c=l->val.cost;
