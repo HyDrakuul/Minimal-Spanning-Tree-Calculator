@@ -44,7 +44,7 @@ void test_heap_vertex_is_inside(){
 
     int* cost=calloc(sizeof(int),sizeof(*cost));
 
-    s.vertex_id=2;
+    //s.vertex_id=2;
 
     cost[2]=1;
 
@@ -54,16 +54,16 @@ void test_heap_vertex_is_inside(){
 
     heap_vertex_print(tas,cost);
     
-    assert(heap_vertex_is_inside(tas,2)==1);
-    fprintf(stderr, "Le sommet 2 est bien dans le tas\n");
+    assert(heap_vertex_is_inside(tas,0)==1);
+    fprintf(stderr, "Le sommet 0 est bien dans le tas\n");
 
-    assert(heap_vertex_is_inside(tas,3)==1);
+    assert(heap_vertex_is_inside(tas,3)==0);
     fprintf(stderr, "Le sommet 3 n'est pas dans le tas (résultat attendu)\n");
 
     fprintf(stderr, "=> Test passé avec succès\n" );
     heap_vertex_delete(&tas);
     vertex_delete(s);
-    list_edge_delete(edges);
+    //list_edge_delete(edges);
 }
 
 void test_heap_vertex_add(){
@@ -74,20 +74,30 @@ void test_heap_vertex_add(){
     edges=list_edge_add_first(edges,e);
     s=vertex_new("Sommet 0",0,0,0,edges);
 
+    vertex_t s2;
+    list_edge_t edges2=list_edge_new();
+    edge_t e2=edge_new(1, 2, 5);
+    edges2=list_edge_add_first(edges2,e2);
+    s2=vertex_new("Sommet 1",1,2,3,edges2);
+
     int* cost=calloc(sizeof(int),sizeof(*cost));
 
     s.vertex_id=2;
 
-    cost[2]=1;
+    cost[0]=2;
+    cost[1]=1;
 
     fprintf(stderr, "## Test de heap_vertex_add\n");
     assert(heap_vertex_add(s, &tas, cost)==0);
     heap_vertex_print(tas,cost);
 
+    assert(heap_vertex_add(s2, &tas, cost)==0);
+    heap_vertex_print(tas,cost);
+
     fprintf(stderr, "=> Test passé avec succès\n" );
     heap_vertex_delete(&tas);
     vertex_delete(s);
-    list_edge_delete(edges);
+    //list_edge_delete(edges);
 }
 
 void test_heap_vertex_get_min(){
@@ -131,8 +141,8 @@ void test_heap_vertex_get_min(){
     heap_vertex_delete(&tas);
     vertex_delete(s1);
     vertex_delete(s2);
-    list_edge_delete(edges1);
-    list_edge_delete(edges2);
+    //list_edge_delete(edges1);
+    //list_edge_delete(edges2);
 }
 
 void test_heap_vertex_remove_min(){
@@ -174,8 +184,8 @@ void test_heap_vertex_remove_min(){
     heap_vertex_delete(&tas);
     vertex_delete(s1);
     vertex_delete(s2);
-    list_edge_delete(edges1);
-    list_edge_delete(edges2);
+    //list_edge_delete(edges1);
+    //list_edge_delete(edges2);
 }
 
 void test_heap_vertex_update(){
@@ -231,9 +241,9 @@ void test_heap_vertex_update(){
     vertex_delete(s1);
     vertex_delete(s2);
     vertex_delete(s3);
-    list_edge_delete(edges1);
-    list_edge_delete(edges2);
-    list_edge_delete(edges3);
+    //list_edge_delete(edges1);
+    //list_edge_delete(edges2);
+    //list_edge_delete(edges3);
 }
 
 

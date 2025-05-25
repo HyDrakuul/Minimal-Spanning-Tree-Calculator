@@ -159,7 +159,7 @@ int heap_vertex_update(heap_vertex_t* ptas, int ver_id, int* cost, int newcost) 
 void heap_vertex_delete(heap_vertex_t* ptas) {
     free(ptas->emplacement_tab);
     free(ptas->data);
-    free(ptas);
+    //free(ptas);
 }
 
 
