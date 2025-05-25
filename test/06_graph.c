@@ -72,6 +72,9 @@ void test_graph_is_valid(){
    //assert(graph_is_valid(g3)==1);
    fprintf(stderr, "=> graph_is_valid OK !\n");
 
+    graph_delete(g0);
+    graph_delete(g1);
+    graph_delete(g2);
 }
 
 void test_graph_print(){
@@ -97,6 +100,7 @@ void test_graph_print(){
     graph_t g =graph_new(3,3,data);
     fprintf(stderr, "Doit afficher un graph triangulaire connexe\n");
     graph_print(g);
+    graph_delete(g);
 
 
 }
@@ -112,6 +116,7 @@ void test_graph_conversion(){
     fprintf(stderr, "Verifier manuellement les arcs\n");
     graph_print(g);
     fclose(graph);
+    graph_delete(g);
 
 
 }
