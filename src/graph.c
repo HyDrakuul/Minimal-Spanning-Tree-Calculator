@@ -116,7 +116,7 @@ graph_t graph_conversion(FILE* g){int numOf_vertices,numOf_edges;
         data[id_departure].edges=list_edge_add_first(data[id_departure].edges,edge_new(id_departure,id_arrival,cost));
         data[id_arrival].edges=list_edge_add_first(data[id_arrival].edges,edge_new(id_arrival,id_departure,cost));
     }
-    return graph_new(numOf_vertices,numOf_edges,data);
+    return graph_new(numOf_vertices,2*numOf_edges,data);
 }
 
 int graph_delete(graph_t g) {
