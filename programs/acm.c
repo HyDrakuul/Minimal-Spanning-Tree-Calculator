@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "prim.h"
-#include "kruskal.h"
+#include <prim.h>
+#include <kruskal.h>
 #include <assert.h>
 #include <string.h>
 // Ce fichier est destiné a accueillir 
@@ -28,26 +28,28 @@ int main(int argc, char * argv[]) {
   //printf("Arguments :\n");
   //printf("\t%s\n", argv[i]);
   FILE* graph = fopen(argv[1],"r");
+  graph_t g=graph_conversion(graph);
   if(algo== 1){
     int depart;
     printf("Prim selectionné, entrez l'indice de départ:\n");
     scanf("%d", &depart);
     
-    list_edge_t acm_prim =Prim(depart,graph_conversion(graph));
-    if(strcmp(argv[3],"-v")){
+    list_edge_t acm_prim =Prim(depart,g);
+    if(strcmp(argv[3],"-v")==0){
       printf("Voici l'acm:\n");
       list_edge_print(acm_prim);
-      
       
     }
     printf("Le coût de l'acm est: %lf\n", calcul_cout_acm(acm_prim) );
     }
   if(algo== 0){
-    list_edge_t acm_kruskal = kruskal(graph_conversion(graph));
+    list_edge_t acm_kruskal = kruskal(g);
+    
     printf("Kruskal selectionné, le coût de l'acm est: %lf\n", calcul_cout_acm(acm_kruskal));
-    if(strcmp(argv[3],"-v")){
+    if(strcmp(argv[3],"-v")==0){
       printf("Voici l'acm:\n");
       list_edge_print(acm_kruskal);
+      
     }
     
   }
