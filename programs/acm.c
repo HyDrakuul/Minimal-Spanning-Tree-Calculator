@@ -1,26 +1,59 @@
 #include <stdio.h>
 #include <stdlib.h>
-
+#include <prim.h>
+#include <kruskal.h>
+#include <assert.h>
+#include <string.h>
 // Ce fichier est destiné a accueillir 
 // la fonction main du programme principal final acm
-
 // Dans sa version fournie, il se contente 
 // de réécrire dans le Terminal les arguments passés au programme
 // sur la ligne de commande
+double calcul_cout_acm(list_edge_t acm){
+  double somme=0;
+  list_edge_t p=acm;
+  while(NULL!=p){
+    somme+=p->val.cost;
+    p=p->next;
+  }
+  return somme;
+}
 
 int main(int argc, char * argv[]) {
-  int i;
+  //int i;
   
-  printf("Hello world !\n");
-
-  printf("Number of arguments passed to the program : %d\n", argc);
-  
-  printf("Arguments :\n");
-  for( i = 0 ; i < argc ; i++ ) {
-    printf("\t%s\n", argv[i]);
+  int algo = atoi(argv[2]);
+  //printf("Hello world !\n");
+  //printf("Number of arguments passed to the program : %d\n", argc);
+  //printf("Arguments :\n");
+  //printf("\t%s\n", argv[i]);
+  FILE* graph = fopen(argv[1],"r");
+  if(algo== 1){
+    int depart;
+    printf("Prim selectionné, entrez l'indice de départ:\n");
+    scanf("%d", &depart);
+    
+    list_edge_t acm_prim =Prim(depart,graph_conversion(graph));
+    if(strcmp(argv[3],"-v")){
+      printf("Voici l'acm:\n");
+      list_edge_print(acm_prim);
+      
+      
+    }
+    printf("Le coût de l'acm est: %lf\n", calcul_cout_acm(acm_prim) );
+    }
+  if(algo== 0){
+    list_edge_t acm_kruskal = kruskal(graph_conversion(graph));
+    printf("Kruskal selectionné, le coût de l'acm est: %lf\n", calcul_cout_acm(acm_kruskal));
+    if(strcmp(argv[3],"-v")){
+      printf("Voici l'acm:\n");
+      list_edge_print(acm_kruskal);
+    }
+    
   }
   
-  printf("My tailor is rich. Bye!\n");
+  
+  //printf("My tailor is rich. Bye!\n");
 
   return EXIT_SUCCESS;
 }
