@@ -42,7 +42,7 @@ void test_heap_vertex_is_inside(){
     edges=list_edge_add_first(edges,e);
     s=vertex_new("Sommet 0",0,0,0,edges);
 
-    int* cost=calloc(sizeof(int),sizeof(*cost));
+    int* cost=calloc(1,sizeof(*cost));
 
     //s.vertex_id=2;
 
@@ -80,7 +80,7 @@ void test_heap_vertex_add(){
     edges2=list_edge_add_first(edges2,e2);
     s2=vertex_new("Sommet 1",1,2,3,edges2);
 
-    int* cost=calloc(sizeof(int),sizeof(*cost));
+    int* cost=calloc(2,sizeof(*cost));
 
     s.vertex_id=2;
 
@@ -118,7 +118,7 @@ void test_heap_vertex_get_min(){
     s1.vertex_id=2;
 
 
-    int* cost=calloc(sizeof(int),sizeof(*cost));
+    int* cost=calloc(2,sizeof(*cost));
     cost[1]=1;
     cost[2]=2;
 
@@ -163,7 +163,7 @@ void test_heap_vertex_remove_min(){
     s1.vertex_id=2;
 
 
-    int* cost=calloc(sizeof(int),sizeof(*cost));
+    int* cost=calloc(2,sizeof(*cost));
     cost[1]=1;
     cost[2]=2;
 
@@ -212,7 +212,7 @@ void test_heap_vertex_update(){
     s3=vertex_new("Sommet 2",2,3,6,edges3);
     s3.vertex_id=3;
 
-    int* cost=calloc(sizeof(int),sizeof(*cost));
+    int* cost=calloc(3,sizeof(*cost));
     cost[1]=1;
     cost[2]=2;
     cost[3]=3;
