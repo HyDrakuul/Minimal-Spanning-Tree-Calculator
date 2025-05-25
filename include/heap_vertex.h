@@ -40,8 +40,8 @@ vertex_t heap_vertex_get_min(heap_vertex_t tas);
 //Retourne 0 si réussi
 int heap_vertex_remove_min(heap_vertex_t* ptas,int* cost);
 
-//Met à jour l'emplacement d'un élément dans le tas
-// ind : 
+//Met à jour l'emplacement d'un élément d'id «ver_id» dans le tas avec la nouvelle valeur newcost
+// Modifie au passage le tableau cost
 int heap_vertex_update(heap_vertex_t* ptas, int ver_id, int* cost, int newcost);
 
 
