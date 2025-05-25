@@ -1,7 +1,5 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <assert.h>
-#include <string.h>
 #include <graph.h>
 #include <edge.h>
 #include <list_edge.h>
@@ -22,7 +20,7 @@ list_edge_t Prim(int depart, graph_t graph){
     }
     cout[depart]=0;
     heap_vertex_add(graph->data[depart], &atraiter, cout[depart] );
-    
+    heap_vertex_update(&atraiter,depart,-1, cout[depart]);
     while(heap_vertex_is_empty(atraiter) != 1){
     
         vertex_t u = heap_vertex_get_min(atraiter);
@@ -35,9 +33,11 @@ list_edge_t Prim(int depart, graph_t graph){
             int v_id = (current_edge).id_arrival;
             vertex_t v= graph->data[v_id];
             if(atteint[v_id]==0 && (current_edge).cost<cout[v_id]){
+                int ancien_cout =cout[v_id];
                 cout[v_id]=(current_edge).cost;
                 previous_edge[v_id]= current_edge;
                 heap_vertex_add(v,&atraiter,cout[v_id]);
+                heap_vertex_update(&atraiter,v_id,ancien_cout, cout[v_id]);
 
             }
             arcs_u=arcs_u->next; 
