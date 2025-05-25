@@ -224,15 +224,15 @@ void test_heap_vertex_update(){
     heap_vertex_add(s3, &tas, cost);
     heap_vertex_print(tas,cost);
 
-    fprintf(stderr, "Sommet d'id=1 -> cost=4\n" );
+    fprintf(stderr, "Sommet d'id=0 -> cost=4\n" );
     heap_vertex_update(&tas,0,cost,4);
     heap_vertex_print(tas,cost);
 
-    fprintf(stderr, "Sommet d'id=2 -> cost=5\n" );
+    fprintf(stderr, "Sommet d'id=1 -> cost=5\n" );
     heap_vertex_update(&tas,1,cost,5);
     heap_vertex_print(tas,cost);
 
-    fprintf(stderr, "Sommet d'id=1 -> cost=1\n" );
+    fprintf(stderr, "Sommet d'id=2 -> cost=1\n" );
     heap_vertex_update(&tas,2,cost,1);
     heap_vertex_print(tas,cost);
 
