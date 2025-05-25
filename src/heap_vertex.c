@@ -13,6 +13,9 @@ heap_vertex_t heap_vertex_new(int max_size,int nb_vertices) {
     tas.nb_vertices = nb_vertices;
     tas.emplacement_tab = calloc(nb_vertices,sizeof(*tas.emplacement_tab));
     if (NULL == tas.emplacement_tab) fprintf(stderr,"allocation error");
+    for (int i = 0; i<nb_vertices; i++) {
+        tas.emplacement_tab[i] = -1; //aucun sommet n'est dans le tas
+    }
 
     tas.max_size=max_size;
     tas.number=0; // le tas est vide
@@ -24,7 +27,7 @@ int heap_vertex_is_empty(heap_vertex_t tas) {
 }
 
 int heap_vertex_is_inside(heap_vertex_t tas, int ver_id) {
-    return (tas.emplacement_tab[ver_id] =! -1);
+    return (tas.emplacement_tab[ver_id] != -1);
 }
 
 int heap_vertex_add(vertex_t v, heap_vertex_t * ptas, int* cost) {
@@ -163,8 +166,9 @@ void heap_vertex_delete(heap_vertex_t* ptas) {
 }
 
 
-void heap_vertex_print(heap_vertex_t tas,int * cost) {
-    for (int i = 0; i< tas.number; i++) {
+void heap_vertex_print(heap_vertex_t tas,int * cost) {int elts;
+    elts = tas.number;
+    for (int i = 0; i< elts; i++) {
         vertex_print(heap_vertex_get_min(tas));
         heap_vertex_remove_min(&tas,cost);
     }
