@@ -166,10 +166,12 @@ void heap_vertex_delete(heap_vertex_t* ptas) {
 }
 
 
-void heap_vertex_print(heap_vertex_t tas,int * cost) {int elts;
+void heap_vertex_print(heap_vertex_t tas,int * cost) {int elts;vertex_t min;
     elts = tas.number;
     for (int i = 0; i< elts; i++) {
-        vertex_print(heap_vertex_get_min(tas));
+        min = heap_vertex_get_min(tas);
+        printf("coût du sommet :%d\t",cost[min.vertex_id]);
+        vertex_print(min);
         heap_vertex_remove_min(&tas,cost);
     }
     printf("\n");
