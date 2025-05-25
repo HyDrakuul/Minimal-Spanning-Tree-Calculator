@@ -29,7 +29,6 @@ double calcul_cout_acm(list_edge_t acm){
 }
 
 int main() {
-  int i;
   FILE* graph0 = fopen("graphes/graphe0.txt","r");
   FILE* graph1 = fopen("graphes/graphe1.txt","r");
   FILE* graph2 = fopen("graphes/graphe2.txt","r");

@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <prim.h>
-#include <kruskal.h>
+#include "prim.h"
+#include "kruskal.h"
 #include <assert.h>
 #include <string.h>
 // Ce fichier est destiné a accueillir 
