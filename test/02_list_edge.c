@@ -32,12 +32,14 @@ void test_list_edge_basic() {
 
   fprintf(stderr, "Affichage de la liste à 2 éléments : \n ");
   list_edge_print( l );
+  list_edge_delete(l);
 }
 
 int main() {
   test_list_edge_basic();
 
   fprintf(stderr, "Tests du fichier 02_list_edge.c passés avec succès\n");
+
 
   return EXIT_SUCCESS;
 }

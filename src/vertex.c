@@ -1,12 +1,15 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 #include "vertex.h"
+
 
 // Création d'un sommet
 vertex_t vertex_new(char *name,int vertex_id,double x,double y, list_edge_t edges){
     vertex_t s;
-    s.name=name;
+    s.name = calloc(32,sizeof(*s.name));
+    strncpy(s.name,name,32);
     s.vertex_id=vertex_id;
     s.x=x;
     s.y=y;
@@ -36,6 +39,7 @@ int vertex_is_valid(vertex_t s){
 //Supprime le sommet s et libère la mémoire
 int vertex_delete(vertex_t s){
     list_edge_t p = s.edges;
+    free(s.name);
     while ( ! list_edge_is_empty(p) ) {
     p = list_edge_del_first(p);
     }

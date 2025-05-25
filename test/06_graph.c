@@ -34,6 +34,8 @@ void test_graph_new(){
    assert(g->numOf_vertices==3);
    assert(g->numOf_edges==3);
    assert(g->data !=NULL);
+
+   graph_delete(g);
    fprintf(stderr, "=> graph_new OK !\n");
 
 }
@@ -111,9 +113,14 @@ void test_graph_is_valid(){
    //graph_t g3= graph_new(2,2, data);
    //assert(graph_is_valid(g3)==1);
    fprintf(stderr, "=> graph_is_valid OK !\n");
+    
    graph_delete(g0);
-   graph_delete(g1);
-   graph_delete(g2);
+    for (int i=0; i<3; i++) {
+        vertex_delete(data1[i]);
+        vertex_delete(data2[i]);
+    }
+    free(data1);
+    free(data2);
 }
 
 void test_graph_print(){

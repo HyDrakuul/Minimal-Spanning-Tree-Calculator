@@ -62,6 +62,8 @@ void test_heap_vertex_is_inside(){
 
     fprintf(stderr, "=> Test passé avec succès\n" );
     heap_vertex_delete(&tas);
+
+    free(cost);
     vertex_delete(s);
     //list_edge_delete(edges);
 }
@@ -94,7 +96,10 @@ void test_heap_vertex_add(){
 
     fprintf(stderr, "=> Test passé avec succès\n" );
     heap_vertex_delete(&tas);
+
+    free(cost);
     vertex_delete(s);
+    vertex_delete(s2);
     //list_edge_delete(edges);
 }
 
@@ -112,7 +117,7 @@ void test_heap_vertex_get_min(){
     edge_t e2=edge_new(1, 2, 5);
     edges2=list_edge_add_first(edges2,e2);
     s2=vertex_new("Sommet 1",1,2,3,edges2);
-    s1.vertex_id=2;
+
 
 
     int* cost=calloc(2,sizeof(*cost));
@@ -138,6 +143,7 @@ void test_heap_vertex_get_min(){
     heap_vertex_delete(&tas);
     vertex_delete(s1);
     vertex_delete(s2);
+    free(cost);
     //list_edge_delete(edges1);
     //list_edge_delete(edges2);
 }
@@ -181,6 +187,7 @@ void test_heap_vertex_remove_min(){
     heap_vertex_delete(&tas);
     vertex_delete(s1);
     vertex_delete(s2);
+    free(cost);
     //list_edge_delete(edges1);
     //list_edge_delete(edges2);
 }
@@ -218,15 +225,15 @@ void test_heap_vertex_update(){
     heap_vertex_print(tas,cost);
 
     fprintf(stderr, "Sommet d'id=1 -> cost=4\n" );
-    heap_vertex_update(&tas,1,cost,4);
+    heap_vertex_update(&tas,0,cost,4);
     heap_vertex_print(tas,cost);
 
     fprintf(stderr, "Sommet d'id=2 -> cost=5\n" );
-    heap_vertex_update(&tas,2,cost,5);
+    heap_vertex_update(&tas,1,cost,5);
     heap_vertex_print(tas,cost);
 
     fprintf(stderr, "Sommet d'id=1 -> cost=1\n" );
-    heap_vertex_update(&tas,3,cost,1);
+    heap_vertex_update(&tas,2,cost,1);
     heap_vertex_print(tas,cost);
 
 
@@ -235,6 +242,8 @@ void test_heap_vertex_update(){
     vertex_delete(s1);
     vertex_delete(s2);
     vertex_delete(s3);
+
+    free(cost);
     //list_edge_delete(edges1);
     //list_edge_delete(edges2);
     //list_edge_delete(edges3);

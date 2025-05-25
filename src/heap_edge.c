@@ -108,4 +108,5 @@ void heap_edge_print(heap_edge_t tas) {int elts;
         heap_edge_remove_min(&newtas);
     }
     printf("\n");
+    heap_edge_delete(&newtas);
 }

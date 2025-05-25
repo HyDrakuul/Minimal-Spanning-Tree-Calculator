@@ -194,4 +194,5 @@ void heap_vertex_print(heap_vertex_t tas,int * cost) {int elts;vertex_t min;
         heap_vertex_remove_min(&newtas,cost);
     }
     printf("\n");
+    heap_vertex_delete(&newtas);
 }

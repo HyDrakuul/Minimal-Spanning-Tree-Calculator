@@ -22,6 +22,7 @@ void test_vertex_new(){
     assert(s.x==0);
     assert(s.y==0);
     assert(s.edges==edges);
+    vertex_delete(s);
     fprintf(stderr, "=> Test passé avec succès\n" );
 }
 
@@ -66,6 +67,12 @@ void test_vertex_is_valid(){
     assert( vertex_is_valid(s3)==1 );
 
     assert( vertex_is_valid(s4)==1 );
+
+    vertex_delete(s1);
+    vertex_delete(s2);
+    vertex_delete(s3);
+    vertex_delete(s4);
+
     fprintf(stderr, "=> Test passé avec succès\n" );
 }
 
@@ -79,17 +86,17 @@ void test_vertex_delete(){
 
   list_edge_t edges=list_edge_new();
 
-  list_edge_add_first(edges,e1);
-  list_edge_add_first(edges,e2);
-  list_edge_add_first(edges,e3);
-  list_edge_add_first(edges,e4);
+  edges = list_edge_add_first(edges,e1);
+  edges = list_edge_add_first(edges,e2);
+  edges = list_edge_add_first(edges,e3);
+  edges = list_edge_add_first(edges,e4);
 
   s=vertex_new("Sommet 0",0,0,0,edges);
 
   fprintf(stderr, "## Test de la fonction vertex_delete\n");
 
   assert(vertex_delete(s)==0);
-  
+
   fprintf(stderr, "=> Test passé avec succès\n" );
 
 }
@@ -118,6 +125,8 @@ int main() {
 
   printf("On affiche le sommet Paris, qui contient un arc 0->1 valué à 10 et un arc 0->2 valué à 1:\n");
   vertex_print(vertex);
+
+  vertex_delete(vertex);
 
   fprintf(stderr, "Tests du fichier 04_vertex.c passés avec succès\n");
 

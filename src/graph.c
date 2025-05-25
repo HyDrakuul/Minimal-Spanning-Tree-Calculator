@@ -6,6 +6,10 @@
 
 //Création d'un graph
 graph_t graph_new(int numOf_vertices,int numOf_edges,vertex_t* data){
+    if (0 >= numOf_vertices || 0>= numOf_edges) {
+        fprintf(stderr,"nombre de sommet ou arête négatifs\n");
+        return NULL;
+    }
     // Allouer le graph
     graph_t g = calloc(1,sizeof(*g));
     if (!g) {
@@ -14,15 +18,16 @@ graph_t graph_new(int numOf_vertices,int numOf_edges,vertex_t* data){
     }
     g->numOf_vertices = numOf_vertices;
     g->numOf_edges = numOf_edges;
-    // Allouer et copier les sommets
-    g->data = calloc(numOf_vertices, sizeof(*g->data));
-    if (!g->data) {
-        fprintf(stderr,"échec d'allocation de mémoire\n");
-        return NULL;
-    }
-    for (int i = 0; i < numOf_vertices; ++i) {
-        g->data[i] = data[i]; // copie structurée
-    }
+    // // Allouer et copier les sommets
+    // g->data = calloc(numOf_vertices, sizeof(*g->data));
+    // if (!g->data) {
+    //     fprintf(stderr,"échec d'allocation de mémoire\n");
+    //     return NULL;
+    // }
+    // for (int i = 0; i < numOf_vertices; ++i) {
+    //     g->data[i] = data[i]; // copie structurée
+    // }
+    g->data = data;
     return g;
 }
 
@@ -56,11 +61,10 @@ int graph_is_valid(graph_t g){
 void graph_print(graph_t g){
     //Affichage du nombre de sommets et d'arcs dans le graph g
     printf("Number of vertex:%d ; Number of edges :%d\n",g->numOf_vertices,g->numOf_edges);
-    vertex_t* s=g->data;
     for(int i=0;i<g->numOf_vertices;i++){
         //Affichage des sommets du graph g
         printf("[");
-        vertex_print(s[i]);
+        vertex_print(g->data[i]);
         printf("]\n");
     }
 }
@@ -97,11 +101,7 @@ graph_t graph_conversion(FILE* g){int numOf_vertices,numOf_edges;
     // Lire les sommets
     for (int i = 0; i < numOf_vertices; i++) {
         fscanf(g, "%d %lf %lf %s\n", &id, &x, &y, name);
-        data[id].vertex_id = id;
-        data[id].x = x;
-        data[id].y = y;
-        data[id].name= name;
-        data[id].edges = list_edge_new();
+        data[id]=vertex_new(name,id,x,y,list_edge_new());
     }
     // Lire jusqu'à la ligne "arc du graphe"
     fgets(buffer1, sizeof(buffer1), g);
@@ -124,13 +124,8 @@ int graph_delete(graph_t g) {
         return 1;
     }
     // Libérer les listes d'arcs de chaque sommet
-    for (int i = 0; i < g->numOf_vertices; ++i) {
-        list_edge_t l = g->data[i].edges;
-        while (l!=NULL) {
-            list_edge_t p = l;
-            l = l->next;
-            free(p); // Libérer l'arc
-        }
+    for (int i = 0; i < g->numOf_vertices; i++) {
+        vertex_delete(g->data[i]);
     }
     free(g->data);
     free(g);

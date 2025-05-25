@@ -14,6 +14,8 @@ void test_heap_edge_new(){
     assert(heap.max_size == 10);
     assert(heap.number ==0 );
     assert(heap.data !=NULL );
+    heap_edge_delete(&heap);
+
     fprintf(stderr, "=> heap_edge_new OK !\n");
 
 
@@ -32,6 +34,8 @@ void test_heap_edge_add(){
     edge_t e2=edge_new(1,3,4);
 
     assert(heap_edge_add(e2,pheap)==1);
+
+    heap_edge_delete(pheap);
     fprintf(stderr, "=> heap_edge_add OK !\n");
 
 }
@@ -48,6 +52,7 @@ void test_heap_edge_is_empty(){
     heap_edge_add(e1,pheap);
     heap_edge_add(e2,pheap);
     assert(heap_edge_is_empty(heap)==0);
+    heap_edge_delete(pheap);
     fprintf(stderr, "=> heap_edge_is_empty OK !\n");
 
 }
@@ -66,6 +71,7 @@ void test_heap_edge_get_min(){
     heap_edge_add(e2,pheap);
     edge_t min= heap_edge_get_min(heap);
     assert(min.cost == 1);
+    heap_edge_delete(pheap);
     fprintf(stderr, "=> heap_edge_get_min OK !\n");
 
 }
@@ -108,6 +114,7 @@ void test_heap_edge_print(){
     
     fprintf(stderr, "Doit retourner un tas correct:\n");
     heap_edge_print(heap);
+    heap_edge_delete(pheap);
 
 
 }
