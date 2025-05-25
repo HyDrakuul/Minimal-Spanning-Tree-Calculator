@@ -40,41 +40,80 @@ void test_graph_new(){
 void test_graph_is_valid(){
    fprintf(stderr, "## Test de la fonction graph_is_valid\n"); 
    list_edge_t edges0=list_edge_new();
-    list_edge_t edges1=list_edge_new();
-    list_edge_t edges2=list_edge_new();
+   list_edge_t edges1=list_edge_new();
+   list_edge_t edges2=list_edge_new();
+
+   list_edge_t edges0_1=list_edge_new();
+   list_edge_t edges1_1=list_edge_new();
+   list_edge_t edges2_1=list_edge_new();
+
+   list_edge_t edges0_2=list_edge_new();
+   list_edge_t edges1_2=list_edge_new();
+   list_edge_t edges2_2=list_edge_new();
 
     edge_t e0=edge_new(0,1,9);
     edge_t e1=edge_new(1,2,2);
     edge_t e2=edge_new(2,0,3);
+
+    edge_t e0_1=edge_new(0,1,9);
+    edge_t e1_1=edge_new(1,2,2);
+    edge_t e2_1=edge_new(2,0,3);
+
+    edge_t e0_2=edge_new(0,1,9);
+    edge_t e1_2=edge_new(1,2,2);
+    edge_t e2_2=edge_new(2,0,3);
+
+
 
 
     edges0=list_edge_add_first(edges0,e0);
     edges1=list_edge_add_first(edges1,e1);
     edges2=list_edge_add_first(edges2,e2);
 
+    edges0_1=list_edge_add_first(edges0_1,e0_1);
+    edges1_1=list_edge_add_first(edges1_1,e1_1);
+    edges2_1=list_edge_add_first(edges2_1,e2_1);
+
+    edges0_2=list_edge_add_first(edges0_2,e0_2);
+    edges1_2=list_edge_add_first(edges1_2,e1_2);
+    edges2_2=list_edge_add_first(edges2_2,e2_2);
+
+    
+
+
     vertex_t * data = calloc(3,sizeof(vertex_t));
     assert(data !=NULL);
     data[0]=vertex_new("Sommet 0", 0,0,0,edges0);
     data[1]=vertex_new("Sommet 1", 1,0,1,edges1);  
     data[2]=vertex_new("Sommet 2",2,1,0,edges2);
+    vertex_t * data1 = calloc(3,sizeof(vertex_t));
+    assert(data1 !=NULL);
+    data1[0]=vertex_new("Sommet 0", 0,0,0,edges0_1);
+    data1[1]=vertex_new("Sommet 1", 1,0,1,edges1_1);  
+    data1[2]=vertex_new("Sommet 2",2,1,0,edges2_1);
+    vertex_t * data2 = calloc(3,sizeof(vertex_t));
+    assert(data2 !=NULL);
+    data2[0]=vertex_new("Sommet 0", 0,0,0,edges0_2);
+    data2[1]=vertex_new("Sommet 1", 1,0,1,edges1_2);  
+    data2[2]=vertex_new("Sommet 2",2,1,0,edges2_2);
+
 
    fprintf(stderr, "Un graph dont les champs sont positifs est valide\n");
    graph_t g0= graph_new(3,3, data);
    assert(graph_is_valid(g0)==0);
    fprintf(stderr, "Un graph dont le nombre de sommets est négatif est invalide\n");
-   graph_t g1= graph_new(-3,3, data);
+   graph_t g1= graph_new(-3,3, data1);
    assert(graph_is_valid(g1)==1);
    fprintf(stderr, "Un graph dont le nombre d'arêtes est négatif est invalide\n");
-   graph_t g2= graph_new(3,-3, data);
+   graph_t g2= graph_new(3,-3, data2);
    assert(graph_is_valid(g2)==1);
    //fprintf(stderr, "Un graph qui présente une mauvaise liste de sommets est invalide\n");
    //graph_t g3= graph_new(2,2, data);
    //assert(graph_is_valid(g3)==1);
    fprintf(stderr, "=> graph_is_valid OK !\n");
-
-    graph_delete(g0);
-    graph_delete(g1);
-    graph_delete(g2);
+   graph_delete(g0);
+   graph_delete(g1);
+   graph_delete(g2);
 }
 
 void test_graph_print(){
