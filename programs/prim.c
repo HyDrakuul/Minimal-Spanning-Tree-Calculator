@@ -20,7 +20,7 @@ list_edge_t Prim(int depart, graph_t graph){
     }
     cout[depart]=0;
     heap_vertex_add(graph->data[depart], &atraiter, cout[depart] );
-    heap_vertex_update(&atraiter,depart,-1, cout[depart]);
+
     while(heap_vertex_is_empty(atraiter) != 1){
     
         vertex_t u = heap_vertex_get_min(atraiter);
@@ -37,8 +37,7 @@ list_edge_t Prim(int depart, graph_t graph){
                 cout[v_id]=(current_edge).cost;
                 previous_edge[v_id]= current_edge;
                 heap_vertex_add(v,&atraiter,cout[v_id]);
-                heap_vertex_update(&atraiter,v_id,ancien_cout, cout[v_id]);
-
+                
             }
             arcs_u=arcs_u->next; 
         }
