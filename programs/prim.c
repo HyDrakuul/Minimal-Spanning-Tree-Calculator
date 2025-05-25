@@ -51,6 +51,9 @@ list_edge_t Prim(int depart, graph_t graph){
         }
 
     }
+    free(atteint);
+    free(cout);
+    heap_vertex_delete(&atraiter);
 
     return acm;
         
