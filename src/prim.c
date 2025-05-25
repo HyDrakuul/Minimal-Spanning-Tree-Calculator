@@ -32,6 +32,8 @@ list_edge_t Prim(int depart, graph_t graph){
     while(heap_vertex_is_empty(atraiter) != 1){
     
         vertex_t u = heap_vertex_get_min(atraiter);
+
+        //vertex_print(u);
         int u_id= u.vertex_id;
         heap_vertex_remove_min(&atraiter,cout);
         atteint[u_id]=1;//u est atteint
@@ -59,8 +61,11 @@ list_edge_t Prim(int depart, graph_t graph){
     }
     list_edge_t acm = list_edge_new();
     for(int u =0;u<n; u++){
+        
         if(previous_edge[u].id_arrival != -1 &&  previous_edge[u].id_departure != -1 && previous_edge[u].cost !=-1){
-            list_edge_add_first(acm, previous_edge[u]);
+            acm = list_edge_add_first(acm, previous_edge[u]);
+            printf("arc ajouté:\n");
+            edge_print(previous_edge[u]);
         }
 
     }
