@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <assert.h>
 
 #include "graph.h"
 #include "union_find.h"
@@ -39,9 +40,9 @@ int main() {
 
   printf("Calculs de l'ACM des graphiques 0,1,2 avec l'algorithm Prim et Kruskal\n");
 
-  list_edge_t acm0_list_prim=Prim(g0);
-  list_edge_t acm1_list_prim=Prim(g1);
-  list_edge_t acm2_list_prim=Prim(g2);
+  list_edge_t acm0_list_prim=Prim(0,g0);
+  list_edge_t acm1_list_prim=Prim(0,g1);
+  list_edge_t acm2_list_prim=Prim(0,g2);
 
   list_edge_t acm0_list_kruskal=kruskal(g0);
   list_edge_t acm1_list_kruskal=kruskal(g1);
@@ -55,8 +56,21 @@ int main() {
   double acm1_kruskal=calcul_cout_acm(acm1_list_kruskal);
   double acm2_kruskal=calcul_cout_acm(acm2_list_kruskal);
 
-  
+  fprintf(stderr, "=>Calculs des ACM réussis\n");
 
+  fprintf(stderr, "## Vérification que les résultats de Prim et Kruskal soient les mêmes\n");
+
+  assert(acm0_prim==acm0_kruskal);
+  assert(acm1_prim==acm1_kruskal);
+  assert(acm2_prim==acm2_kruskal);
+
+  fprintf(stderr, "Succès du test : résultats de Prim et Kruskal identiques\n");
+
+  fprintf(stderr, "## Vérification que les résultats des algos soient égaux aux calculs fait à la main\n");
+
+  printf("La valeur attendue vaut 37 et l'ACM par les algorithmes de graphe0.txt vaut :%lf\n",&acm0_prim);
+  printf("La valeur attendue vaut 72 et l'ACM par les algorithmes de graphe1.txt vaut :%lf\n",&acm1_prim);
+  printf("La valeur attendue vaut 20 et l'ACM par les algorithmes de graphe2.txt vaut :%lf\n",&acm2_prim);
 
   return EXIT_SUCCESS;
 }
