@@ -46,7 +46,7 @@ void test_heap_vertex_is_inside(){
 
     //s.vertex_id=2;
 
-    cost[2]=1;
+    cost[0]=1;
 
     heap_vertex_add(s, &tas, cost);
 
@@ -82,8 +82,6 @@ void test_heap_vertex_add(){
 
     int* cost=calloc(2,sizeof(*cost));
 
-    s.vertex_id=2;
-
     cost[0]=2;
     cost[1]=1;
 
@@ -108,7 +106,6 @@ void test_heap_vertex_get_min(){
     edge_t e1=edge_new(12, 13, 9.8);
     edges1=list_edge_add_first(edges1,e1);
     s1=vertex_new("Sommet 0",0,0,0,edges1);
-    s1.vertex_id=1;
 
     vertex_t s2;
     list_edge_t edges2=list_edge_new();
@@ -119,8 +116,8 @@ void test_heap_vertex_get_min(){
 
 
     int* cost=calloc(2,sizeof(*cost));
-    cost[1]=1;
-    cost[2]=2;
+    cost[0]=1;
+    cost[1]=2;
 
     fprintf(stderr, "## Test de heap_vertex_get_min\n");
     heap_vertex_add(s1, &tas, cost);
@@ -153,19 +150,17 @@ void test_heap_vertex_remove_min(){
     edge_t e1=edge_new(12, 13, 9.8);
     edges1=list_edge_add_first(edges1,e1);
     s1=vertex_new("Sommet 0",0,0,0,edges1);
-    s1.vertex_id=1;
 
     vertex_t s2;
     list_edge_t edges2=list_edge_new();
     edge_t e2=edge_new(1, 2, 5);
     edges2=list_edge_add_first(edges2,e2);
     s2=vertex_new("Sommet 1",1,2,3,edges2);
-    s1.vertex_id=2;
 
 
     int* cost=calloc(2,sizeof(*cost));
-    cost[1]=1;
-    cost[2]=2;
+    cost[0]=1;
+    cost[1]=2;
 
     fprintf(stderr, "## Test de heap_vertex_remove_min\n");
     heap_vertex_add(s1, &tas, cost);
@@ -178,6 +173,8 @@ void test_heap_vertex_remove_min(){
     vertex_print(s1);
 
     heap_vertex_remove_min(&tas,cost);
+    fprintf(stderr, "Le nouveau tas dont la racine a été supprimée est:\n" );
+
     heap_vertex_print(tas,cost);
 
     fprintf(stderr, "=> Vérifier si la racine a bien été supprimé\n" );
@@ -196,26 +193,23 @@ void test_heap_vertex_update(){
     edge_t e1=edge_new(12, 13, 9.8);
     edges1=list_edge_add_first(edges1,e1);
     s1=vertex_new("Sommet 0",0,0,0,edges1);
-    s1.vertex_id=1;
 
     vertex_t s2;
     list_edge_t edges2=list_edge_new();
     edge_t e2=edge_new(1, 2, 5);
     edges2=list_edge_add_first(edges2,e2);
     s2=vertex_new("Sommet 1",1,2,3,edges2);
-    s1.vertex_id=2;
 
     vertex_t s3;
     list_edge_t edges3=list_edge_new();
     edge_t e3=edge_new(3, 4, 7);
     edges3=list_edge_add_first(edges3,e3);
     s3=vertex_new("Sommet 2",2,3,6,edges3);
-    s3.vertex_id=3;
 
     int* cost=calloc(3,sizeof(*cost));
-    cost[1]=1;
-    cost[2]=2;
-    cost[3]=3;
+    cost[0]=1;
+    cost[1]=2;
+    cost[2]=3;
 
     fprintf(stderr, "## Test de heap_vertex_update\n");
     heap_vertex_add(s1, &tas, cost);

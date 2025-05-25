@@ -16,7 +16,7 @@ vertex_t vertex_new(char *name,int vertex_id,double x,double y, list_edge_t edge
 
 //Afficher le sommet s
 void vertex_print(vertex_t s){
-    printf("Name:%s ; Number:%d ; Coordinates:%lf,%lf\n",s.name,s.vertex_id,s.x,s.y);
+    printf("Name:%s ; Vertex id:%d ; Coordinates:%lf,%lf\n",s.name,s.vertex_id,s.x,s.y);
     list_edge_print(s.edges);
 }
 

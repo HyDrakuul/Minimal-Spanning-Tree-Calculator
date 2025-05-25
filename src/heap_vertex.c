@@ -3,6 +3,13 @@
 
 #include "heap_vertex.h"
 
+static void print_emplacement_tab(heap_vertex_t tas) {
+    printf("tableau des emplacements: ");
+    for (int i = 0; i<tas.nb_vertices; i++) {
+        printf("%d ",tas.emplacement_tab[i]);
+    }
+    printf("\n");
+}
 
 heap_vertex_t heap_vertex_new(int max_size,int nb_vertices) {
     heap_vertex_t tas;
@@ -31,6 +38,7 @@ int heap_vertex_is_inside(heap_vertex_t tas, int ver_id) {
 }
 
 int heap_vertex_add(vertex_t v, heap_vertex_t * ptas, int* cost) {
+    //print_emplacement_tab(*ptas);
     int i,j,isnt_ordered; vertex_t parent,child;
   
     if (ptas->max_size == ptas->number) return 1;
@@ -57,6 +65,7 @@ int heap_vertex_add(vertex_t v, heap_vertex_t * ptas, int* cost) {
         i = j;
         }
     }
+    //print_emplacement_tab(*ptas);
     return 0;
 }
 
@@ -165,14 +174,24 @@ void heap_vertex_delete(heap_vertex_t* ptas) {
     //free(ptas);
 }
 
+static heap_vertex_t heap_vertex_copy(heap_vertex_t tas) {
+    heap_vertex_t newtas = heap_vertex_new(tas.max_size,tas.nb_vertices);
+    newtas.number=tas.number;
+    for (int i = 0; i<tas.nb_vertices; i++) {
+        newtas.data[i] = tas.data[i];
+        newtas.emplacement_tab[i] = tas.emplacement_tab[i];
+    }
+    return newtas;
+}
 
 void heap_vertex_print(heap_vertex_t tas,int * cost) {int elts;vertex_t min;
-    elts = tas.number;
+    heap_vertex_t newtas = heap_vertex_copy(tas);
+    elts = newtas.number;
     for (int i = 0; i< elts; i++) {
-        min = heap_vertex_get_min(tas);
+        min = heap_vertex_get_min(newtas);
         printf("coût du sommet :%d\t",cost[min.vertex_id]);
         vertex_print(min);
-        heap_vertex_remove_min(&tas,cost);
+        heap_vertex_remove_min(&newtas,cost);
     }
     printf("\n");
 }
