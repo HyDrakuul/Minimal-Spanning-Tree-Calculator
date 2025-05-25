@@ -89,14 +89,23 @@ int heap_edge_remove_min(heap_edge_t* ptas) {
 
 void heap_edge_delete(heap_edge_t* ptas) {
     free(ptas->data);
-    free(ptas);
 }
 
+static heap_edge_t heap_vertex_copy(heap_edge_t tas) {
+    heap_edge_t newtas = heap_edge_new(tas.max_size);
+    newtas.number=tas.number;
+    for (int i = 0; i<tas.number; i++) {
+        newtas.data[i] = tas.data[i];
+    }
+    return newtas;
+}
 
-void heap_edge_print(heap_edge_t tas) {
-    for (int i = 0; i< tas.number; i++) {
-        edge_print(heap_edge_get_min(tas));
-        heap_edge_remove_min(&tas);
+void heap_edge_print(heap_edge_t tas) {int elts;
+    heap_edge_t newtas = heap_vertex_copy(tas);
+    elts = newtas.number;
+    for (int i = 0; i< elts; i++) {
+        edge_print(heap_edge_get_min(newtas));
+        heap_edge_remove_min(&newtas);
     }
     printf("\n");
 }
