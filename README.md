@@ -20,22 +20,17 @@ README du bootstrap initial, à adapter si besoin.
   
   
 # Programmes principaux
-  * programs/acm.c : embryon de programme principal pour le calcul de l'acm
-  * programs/gen_graph_file.c : programme principal fourni fonctionnel permettant de générer des fichiers graphes aléatoires. 
+  * programs/acm.c : programme permettant l'éxecution d'un des deux algorithmes (Kruskal ou Prim).
 
-# Configuration de Visual Studio Code
+    **=> Pour exécuter, faire la commande:**
 
-L’utilisation de gdb depuis VSCode par simple clic suppose suppose que vous ayez installé l'extension dashboard, donc faites d'abord :
+    `./programs/acm "nomDuGraphe.txt"(attention au chemin d'accès) 0(kruskal)/1(Prim) [-v] (afficher l'acm, optionnel).`
+    
+  * programs/gen_graph_file.c : programme principal fourni fonctionnel permettant de générer des fichiers graphes aléatoires.
 
-* Sur la machine virtuelle :
-
-`$ make -f Makefile.inst my-box-stylish`
-
-* Sur votre compte école :
-
-`$ make -f Makefile.inst my-env-stylish`
-
-Ne PAS modifier le Makefile.inst, ni le répertoire .vscode, ni le répertoire test/env.gdb !
+    **=> Pour exécuter, faire la commande:**
+    
+    `bin/gen_graph_file graine-aleatoire seuil_distance Nombre_sommet Degre_sommet Nom_fichier`
 
 # Compiler
 
