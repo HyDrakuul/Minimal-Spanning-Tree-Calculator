@@ -23,7 +23,6 @@ double calcul_cout_acm(list_edge_t acm){
 }
 
 int main(int argc, char * argv[]) {
-  int i;
   
   int algo = atoi(argv[2]);
   //printf("Hello world !\n");
