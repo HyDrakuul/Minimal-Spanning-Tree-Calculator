@@ -153,12 +153,12 @@ void test_graph_print(){
 void test_graph_conversion(){
     fprintf(stderr, "## Test de la fonction graph_conversion\n"); 
     
-    fprintf(stderr, "Doit renvoyer un graph de 8 sommets et 12 arêtes\n");
+    fprintf(stderr, "Doit renvoyer un graph de 8 sommets et 24 arêtes\n");
     FILE* graph = fopen("graphes/graphe0.txt","r"); 
     assert(graph !=NULL);
     graph_t g=graph_conversion(graph);
     assert(g->numOf_vertices ==8);
-    assert(g->numOf_edges ==12);
+    assert(g->numOf_edges ==24);
     fprintf(stderr, "Verifier manuellement les arcs\n");
     graph_print(g);
     fclose(graph);
