@@ -3,13 +3,13 @@
 
 #include "heap_vertex.h"
 
-static void print_emplacement_tab(heap_vertex_t tas) {
-    printf("tableau des emplacements: ");
-    for (int i = 0; i<tas.nb_vertices; i++) {
-        printf("%d ",tas.emplacement_tab[i]);
-    }
-    printf("\n");
-}
+// static void print_emplacement_tab(heap_vertex_t tas) {
+//     printf("tableau des emplacements: ");
+//     for (int i = 0; i<tas.nb_vertices; i++) {
+//         printf("%d ",tas.emplacement_tab[i]);
+//     }
+//     printf("\n");
+// }
 
 heap_vertex_t heap_vertex_new(int max_size,int nb_vertices) {
     heap_vertex_t tas;

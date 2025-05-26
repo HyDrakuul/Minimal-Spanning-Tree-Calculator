@@ -43,8 +43,6 @@ list_edge_t Prim(int depart, graph_t graph){
             int v_id = (current_edge).id_arrival;
             vertex_t v= graph->data[v_id];
             if(atteint[v_id]==0 && (cout[v_id]==-1 || (current_edge).cost<cout[v_id])){  //cout[v_id]==-1 permet de replacer la comparaison dans le cas où le sommet n'a pas été traiter (car on modélise l'infini par -1)
-                
-                int ancien_cout =cout[v_id];
                 previous_edge[v_id]= current_edge;
                 if (heap_vertex_is_inside(atraiter, v_id)==0){
                     cout[v_id]=(current_edge).cost;//on ne le met quici car heap_vertex_update met a jour cout
