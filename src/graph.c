@@ -94,13 +94,17 @@ graph_t graph_conversion(FILE* g){int numOf_vertices,numOf_edges;
     char buffer2[256];
     char buffer3[256];
     fscanf(g,"%s %s %s\n",buffer1,buffer2,buffer3);
-    if (0!=strcmp(buffer1, "Sommets")) {
+    if (0!=strcmp(buffer1, "Sommets") || 0!= strcmp(buffer2, "du") || 0!= strcmp(buffer3, "graphe")) {
         fprintf(stderr, "Erreur : Problème de syntaxe fichier\n");
         return NULL;
     }
     // Lire les sommets
     for (int i = 0; i < numOf_vertices; i++) {
-        fscanf(g, "%d %lf %lf %s\n", &id, &x, &y, name);
+        fscanf(g, "%d %lf %lf ", &id, &x, &y);
+        fgets(name,511,g);//librement inspiré du sujet
+        while ( name[ strlen(name) - 1 ] < 32) {
+            name[ strlen(name) - 1 ] = '\0';
+        }
         data[id]=vertex_new(name,id,x,y,list_edge_new());
     }
     // Lire jusqu'à la ligne "arc du graphe"

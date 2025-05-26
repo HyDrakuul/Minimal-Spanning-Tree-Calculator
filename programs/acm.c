@@ -29,6 +29,8 @@ int main(int argc, char * argv[]) {
   //printf("\t%s\n", argv[i]);
   FILE* graph = fopen(argv[1],"r");
   graph_t g=graph_conversion(graph);
+  fclose(graph);
+
   if(algo== 1){
     int depart;
     printf("Prim selectionné, entrez l'indice de départ:\n");
@@ -41,6 +43,8 @@ int main(int argc, char * argv[]) {
       
     }
     printf("Le coût de l'acm est: %lf\n", calcul_cout_acm(acm_prim) );
+    list_edge_delete(acm_prim);
+    graph_delete(g);
     }
   if(algo== 0){
     list_edge_t acm_kruskal = kruskal(g);
@@ -51,6 +55,8 @@ int main(int argc, char * argv[]) {
       list_edge_print(acm_kruskal);
       
     }
+    list_edge_delete(acm_kruskal);
+    graph_delete(g);
     
   }
   

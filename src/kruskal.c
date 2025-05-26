@@ -33,6 +33,7 @@ list_edge_t kruskal(graph_t g){list_edge_t l;
             fusion(u,e.id_departure,e.id_arrival);    
         }
     }
+    ufind_delete(u);
     heap_edge_delete(&tas);
     return acm;
 }

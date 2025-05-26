@@ -51,7 +51,7 @@ list_edge_t Prim(int depart, graph_t graph){
                     heap_vertex_add(v,&atraiter,cout);
                 }
                 else{  
-                    heap_vertex_update(&atraiter,v_id,cout,ancien_cout);
+                    heap_vertex_update(&atraiter,v_id,cout,(current_edge).cost);
                 }
 
             }
