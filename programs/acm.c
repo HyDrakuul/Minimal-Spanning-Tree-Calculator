@@ -4,6 +4,9 @@
 #include <kruskal.h>
 #include <assert.h>
 #include <string.h>
+#include <time.h>
+
+int cl;
 // Ce fichier est destiné a accueillir 
 // la fonction main du programme principal final acm
 // Dans sa version fournie, il se contente 
@@ -35,21 +38,25 @@ int main(int argc, char * argv[]) {
     int depart;
     printf("Prim selectionné, entrez l'indice de départ:\n");
     scanf("%d", &depart);
-    
+    cl = clock();
     list_edge_t acm_prim =Prim(depart,g);
+    cl = clock()-cl;
     if(strcmp(argv[3],"-v")==0){
       printf("Voici l'acm:\n");
       list_edge_print(acm_prim);
       
     }
     printf("Le coût de l'acm est: %lf\n", calcul_cout_acm(acm_prim) );
+    printf("Temps mesure en secondes: %lf\n",cl/(double)CLOCKS_PER_SEC);
     list_edge_delete(acm_prim);
     graph_delete(g);
     }
   if(algo== 0){
+    cl = clock();
     list_edge_t acm_kruskal = kruskal(g);
-    
+    cl = clock()-cl;
     printf("Kruskal selectionné, le coût de l'acm est: %lf\n", calcul_cout_acm(acm_kruskal));
+    printf("Temps mesure en secondes: %lf\n",cl/(double)CLOCKS_PER_SEC);
     if(strcmp(argv[3],"-v")==0){
       printf("Voici l'acm:\n");
       list_edge_print(acm_kruskal);
