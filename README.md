@@ -1,4 +1,4 @@
-README du bootstrap initial, à adapter si besoin.
+
 
 # Architecture du répertoire
 
@@ -64,6 +64,9 @@ Ou plus simplement encore :
   
 `$ test/01_edge`
 
+**Les tests vont de la vérification du focntionnement des strucutures jusqu'à l'observation du renvoi d'acmx corrects sur les trois petits graphes du répertoire graphes/ pour les deux algorithmes.**
+
+**attention: certains tests nécessitent une vérification manuelle (ex: vérification de l'impression correcte d'une structure).**
 # Utiliser le debugger dans le Terminal
 
 Votre debugger (gdb ou lldb suivant votre configuration) peut s'utiliser comme d'habitude.
