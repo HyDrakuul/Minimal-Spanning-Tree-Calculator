@@ -64,8 +64,6 @@ list_edge_t Prim(int depart, graph_t graph){
         
         if(previous_edge[u].id_arrival != -1 &&  previous_edge[u].id_departure != -1 && previous_edge[u].cost !=-1){
             acm = list_edge_add_first(acm, previous_edge[u]);
-            printf("arc ajouté:\n");
-            edge_print(previous_edge[u]);
         }
 
     }

@@ -7,7 +7,7 @@ edge_t edge_new(int id_departure, int id_arrival, double cost) {
   edge_t e;
   
   if ( id_departure < 0 || id_arrival < 0 || cost < 0) {
-    fprintf(stderr, "edge_new : invalid parameters\n");
+    //fprintf(stderr, "edge_new : invalid parameters\n");
     e.id_departure = -1;
     e.id_arrival   = -1;
     e.cost         = -1;
