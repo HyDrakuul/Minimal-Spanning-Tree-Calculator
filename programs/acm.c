@@ -23,7 +23,7 @@ double calcul_cout_acm(list_edge_t acm){
 }
 
 int main(int argc, char * argv[]) {
-  //int i;
+  int i;
   
   int algo = atoi(argv[2]);
   //printf("Hello world !\n");
@@ -33,7 +33,6 @@ int main(int argc, char * argv[]) {
   FILE* graph = fopen(argv[1],"r");
   graph_t g=graph_conversion(graph);
   fclose(graph);
-
   if(algo== 1){
     int depart;
     printf("Prim selectionné, entrez l'indice de départ:\n");
@@ -41,7 +40,7 @@ int main(int argc, char * argv[]) {
     cl = clock();
     list_edge_t acm_prim =Prim(depart,g);
     cl = clock()-cl;
-    if(strcmp(argv[3],"-v")==0){
+    if(argc ==4 && strcmp(argv[3],"-v")==0){
       printf("Voici l'acm:\n");
       list_edge_print(acm_prim);
       
@@ -57,7 +56,8 @@ int main(int argc, char * argv[]) {
     cl = clock()-cl;
     printf("Kruskal selectionné, le coût de l'acm est: %lf\n", calcul_cout_acm(acm_kruskal));
     printf("Temps mesure en secondes: %lf\n",cl/(double)CLOCKS_PER_SEC);
-    if(strcmp(argv[3],"-v")==0){
+    
+    if(argc ==4 && strcmp(argv[3],"-v")==0){
       printf("Voici l'acm:\n");
       list_edge_print(acm_kruskal);
       
